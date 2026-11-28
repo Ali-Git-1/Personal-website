@@ -117,22 +117,6 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
                 />
               </svg>
             </a>
-
-            <a
-              v-for="item in imageContactLinks"
-              :key="item.key"
-              :href="item.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              :title="item.title"
-              class="p-3 rounded-xl bg-slate-900 hover:bg-emerald-600 transition-all duration-300 flex items-center justify-center"
-            >
-              <img
-                :src="item.image"
-                :alt="item.title"
-                class="w-5 h-5 object-contain"
-              />
-            </a>
           </div>
         </div>
       </div>
