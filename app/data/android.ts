@@ -1,4 +1,26 @@
-export const androidItems = [
+export type AndroidType = "app" | "game";
+
+export interface AndroidLocale {
+  title: string;
+  category: string;
+  description: string;
+}
+
+export interface AndroidItem {
+  id: string;
+  type: AndroidType;
+  image: string;
+  icon: string;
+  tags: string[];
+  repoUrl: string;
+  downloadUrl: string;
+  marketUrl: string;
+  isPublished: boolean;
+  fa: AndroidLocale;
+  en: AndroidLocale;
+}
+
+export const androidItems: AndroidItem[] = [
   {
     id: "calculator",
     type: "app",

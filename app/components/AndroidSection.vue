@@ -1,30 +1,41 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from "vue";
+import type { Ref } from "vue";
 import { androidItems } from "~/data/android";
+import type { AndroidItem, AndroidLocale, AndroidType } from "~/data/android";
 
-const t = inject("t");
-const lang = inject("lang");
+type Lang = "fa" | "en";
+type Translate = (key: string) => string;
+type FilterKey = "all" | AndroidType;
+
+const t = inject<Translate>("t")!;
+const lang = inject<Ref<Lang>>("lang")!;
 
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, "");
-const withBase = (p) =>
+const withBase = (p: string): string =>
   !p
     ? ""
     : p.startsWith("http")
       ? p
       : `${base}${p.startsWith("/") ? "" : "/"}${p}`;
 
-const filter = ref("all");
+const filter = ref<FilterKey>("all");
 
 const filters = computed(() => [
-  { key: "all", label: t("android.filterAll") },
-  { key: "app", label: t("android.filterApps") },
-  { key: "game", label: t("android.filterGames") },
+  { key: "all" as FilterKey, label: t("android.filterAll") },
+  { key: "app" as FilterKey, label: t("android.filterApps") },
+  { key: "game" as FilterKey, label: t("android.filterGames") },
 ]);
 
 const items = computed(() =>
   androidItems
-    .filter((i) => filter.value === "all" || i.type === filter.value)
-    .map((i) => ({ ...i, text: i[lang.value] ?? i.en })),
+    .filter(
+      (i: AndroidItem) => filter.value === "all" || i.type === filter.value,
+    )
+    .map((i: AndroidItem) => ({
+      ...i,
+      text: (i[lang.value] ?? i.en) as AndroidLocale,
+    })),
 );
 </script>
 <template>

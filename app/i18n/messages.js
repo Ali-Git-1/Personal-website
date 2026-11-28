@@ -103,8 +103,7 @@ export const messages = {
     },
     skills: {
       title: "مهارت‌های من",
-      subtitle:
-        "فناوری‌هایی که با آن‌ها کار می‌کنم، ابزارهایی که به کار می‌برم و مهارت‌هایی که در حال کسب آن‌ها هستم.",
+      subtitle: "فناوری‌هایی که با آن‌ها کار می‌کنم",
       groups: {
         frontend: "توسعه فرانت‌اند",
         backend: "توسعه بک‌اند",
@@ -250,8 +249,7 @@ export const messages = {
     },
     skills: {
       title: "My skills",
-      subtitle:
-        "Technologies I work with, tools I use, and skills I'm building.",
+      subtitle: "Technologies I work with",
       groups: {
         frontend: "Frontend Development",
         backend: "Backend Development",
