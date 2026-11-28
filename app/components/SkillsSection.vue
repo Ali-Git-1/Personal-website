@@ -118,7 +118,7 @@
 
 <script setup>
 const t = inject("t");
-const activeTab = ref("core");
+const activeTab = ref("frontend");
 
 const icons = {
   code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
@@ -152,54 +152,53 @@ const icons = {
 
 const groups = computed(() => [
   {
-    key: "core",
-    title: t("skills.groups.core"),
+    key: "frontend",
+    title: t("skills.groups.frontend"),
     items: [
-      { name: "HTML & CSS", icon: "code" },
+      { name: "HTML5", icon: "code" },
+      { name: "CSS3", icon: "code" },
       { name: "JavaScript", icon: "braces" },
+      { name: "TypeScript", icon: "ts" },
+      { name: "React.js", icon: "react" },
       { name: "Vue.js", icon: "layers" },
-      { name: "Nuxt 3", icon: "layers" },
+      { name: "Nuxt.js", icon: "layers" },
+      { name: "Next.js", icon: "react" },
       { name: "Tailwind CSS", icon: "zap" },
-      { name: "Git & GitHub", icon: "git" },
+      { name: "Bootstrap", icon: "layers" },
     ],
   },
   {
-    key: "tools",
-    title: t("skills.groups.tools"),
-    items: [
-      { name: "REST APIs & Axios", icon: "globe" },
-      { name: "WordPress", icon: "globe" },
-      { name: "UI/UX Design", icon: "pen" },
-      { name: "SEO & Meta Tags", icon: "search" },
-      { name: "Android App Development", icon: "smartphone" },
-      { name: "Android Game Development", icon: "gamepad" },
-    ],
-  },
-  {
-    key: "software",
-    title: t("skills.groups.software"),
-    items: [
-      { name: "Visual Studio Code", icon: "terminal" },
-      { name: "Android Studio", icon: "smartphone" },
-      { name: "MongoDB Compass", icon: "database" },
-      { name: "Postman", icon: "send" },
-      { name: "GitHub", icon: "github" },
-    ],
-  },
-
-  {
-    key: "learning",
-    title: t("skills.groups.learning"),
-    learning: true,
+    key: "backend",
+    title: t("skills.groups.backend"),
     items: [
       { name: "Node.js", icon: "server" },
       { name: "Express.js", icon: "server" },
+      { name: "NestJS", icon: "server" },
+      { name: "REST APIs", icon: "globe" },
+    ],
+  },
+  {
+    key: "database",
+    title: t("skills.groups.database"),
+    items: [
       { name: "MongoDB", icon: "database" },
-      { name: "TypeScript", icon: "ts" },
-      { name: "React", icon: "react" },
+      { name: "SQL", icon: "database" },
+    ],
+  },
+  {
+    key: "devtools",
+    title: t("skills.groups.devtools"),
+    items: [
+      { name: "Visual Studio Code", icon: "terminal" },
+      { name: "Git & GitHub", icon: "git" },
+      { name: "Android Studio", icon: "smartphone" },
+      { name: "MongoDB Compass", icon: "database" },
+      { name: "Postman", icon: "send" },
+      { name: "npm", icon: "terminal" },
     ],
   },
 ]);
+
 const activeGroup = computed(
   () => groups.value.find((g) => g.key === activeTab.value) ?? groups.value[0],
 );

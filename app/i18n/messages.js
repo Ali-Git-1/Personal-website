@@ -106,10 +106,10 @@ export const messages = {
       subtitle:
         "فناوری‌هایی که با آن‌ها کار می‌کنم، ابزارهایی که به کار می‌برم و مهارت‌هایی که در حال کسب آن‌ها هستم.",
       groups: {
-        core: "مهارت‌های اصلی",
-        tools: "ابزارها و تجربه‌های مکمل",
-        learning: "در حال یادگیری",
-        software: "نرم‌افزارهای مورد استفاده",
+        frontend: "توسعه فرانت‌اند",
+        backend: "توسعه بک‌اند",
+        database: "پایگاه داده و مدیریت داده",
+        devtools: "ابزارها و نرم‌افزارهای توسعه",
       },
     },
     android: {
@@ -130,7 +130,7 @@ export const messages = {
     },
     footer: {
       description:
-        "توسعه‌دهنده فرانت‌اند با تمرکز بر رابط کاربری مدرن و پرفورمنس بالا. ساخت تجربیات دیجیتال با Nuxt و Tailwind.",
+        "در مسیر توسعه نرم‌افزار، تمرکز من بر ساخت وب‌سایت‌ها و اپلیکیشن‌های مدرن، بهینه و قابل توسعه است. از طراحی رابط کاربری تا پیاده‌سازی منطق برنامه، تلاش می‌کنم راهکارهایی کاربردی و باکیفیت ارائه دهم.",
       quickLinks: "دسترسی سریع",
       contact: "ارتباط با من",
       rights: "تمامی حقوق محفوظ است.",
@@ -253,10 +253,10 @@ export const messages = {
       subtitle:
         "Technologies I work with, tools I use, and skills I'm building.",
       groups: {
-        core: "Core skills",
-        tools: "Tools & complementary experience",
-        learning: "Currently learning",
-        software: "Software I use",
+        frontend: "Frontend Development",
+        backend: "Backend Development",
+        database: "Database & Data Management",
+        devtools: "Development Tools & Software",
       },
     },
     android: {
@@ -277,7 +277,7 @@ export const messages = {
     },
     footer: {
       description:
-        "Front-end developer focused on modern user interfaces and high performance. Building digital experiences with Nuxt and Tailwind.",
+        "As a software developer, I focus on building modern, optimized, and scalable websites and applications. From designing user interfaces to implementing application logic, I strive to deliver practical, high-quality solutions.",
       quickLinks: "Quick Links",
       contact: "Contact Me",
       rights: "All rights reserved.",
