@@ -25,19 +25,29 @@ export const messages = {
     about: {
       stats: {
         frontend: {
-          label: "Front-End",
-          detail: "تمرکز روی Vue و Nuxt و ساخت رابط‌های تعاملی",
+          label: "توسعه‌دهندهٔ وب",
+          detail: "ساخت رابط کاربری، سرور و دیتابیس با تمرکز بر کد تمیز",
         },
-        fullstack: {
-          label: "در حال یادگیری",
-          detail: "در حال یادگیری Node.js و طراحی دیتابیس",
-        },
+
         projects: {
           label: "پروژه تکمیل‌شده",
           detail: "پروژه‌های شخصی و کاری با تمرکز بر کیفیت کد",
         },
-        years: { label: "سال فعالیت", detail: "از شروع برنامه‌نویسی تا امروز" },
+        years: {
+          label: "سال فعالیت",
+          detail: "تجربه کار واقعی با وب و اپلیکیشن‌های اندروید",
+        },
+
+        front: {
+          label: "Front-End",
+          detail: "رابط کاربری تعاملی و واکنش‌گرا با Vue، Nuxt و React",
+        },
+        back: {
+          label: "Back-End",
+          detail: "ساخت API، سرور و مدیریت دیتابیس با Node.js",
+        },
       },
+
       intro: {
         greeting: "سلام، علی هستم؛",
         role: "توسعه‌دهنده وب و نرم‌افزار",
@@ -158,22 +168,30 @@ export const messages = {
     about: {
       stats: {
         frontend: {
-          label: "Front-End",
-          detail: "Focused on Vue and Nuxt, building interactive interfaces",
+          label: "Web Developer",
+          detail:
+            "Building user interfaces, servers and databases with clean code",
         },
-        fullstack: {
-          label: "Learning",
-          detail: "Learning Node.js and database design",
-        },
+
         projects: {
           label: "Completed projects",
           detail: "Personal and client projects with a focus on code quality",
         },
         years: {
           label: "Years of experience",
-          detail: "From my first line of code until today",
+          detail: "Hands-on work with web apps and Android apps",
+        },
+
+        front: {
+          label: "Front-End",
+          detail: "Interactive, responsive interfaces with Vue, Nuxt and React",
+        },
+        back: {
+          label: "Back-End",
+          detail: "Building APIs, servers and database management with Node.js",
         },
       },
+
       intro: {
         greeting: "Hi, I'm Ali",
         role: " — A Web & Software Developer",

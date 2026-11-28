@@ -53,7 +53,7 @@
         class="order-4 flex flex-col gap-4 lg:order-none lg:col-start-2 lg:row-start-3"
       >
         <div
-          class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cyan-400/20 bg-cyan-400/15 sm:grid-cols-4"
+          class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cyan-400/20 bg-cyan-400/15 lg:grid-cols-5"
           role="tablist"
         >
           <button
@@ -124,7 +124,23 @@
               </div>
             </div>
 
-            <div class="mt-3 flex flex-wrap justify-start gap-2">
+            <div v-if="selectedStat.groups" class="mt-3 space-y-3">
+              <div v-for="group in selectedStat.groups" :key="group.title">
+                <p class="mb-1.5 text-xs text-slate-400">{{ group.title }}</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    v-for="item in group.items"
+                    :key="item"
+                    dir="ltr"
+                    class="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-xs text-cyan-200"
+                  >
+                    {{ item }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div v-else class="mt-3 flex flex-wrap justify-start gap-2">
               <span
                 v-for="tag in selectedStat.tags"
                 :key="tag"
@@ -189,31 +205,46 @@ useSeoMeta({
 const codeRainCanvas = ref(null);
 let stopCodeRain = null;
 
-const selectedIndex = ref(1);
+const selectedIndex = ref(0);
 
 const stats = computed(() => [
   {
-    value: "Junior",
+    value: "Full-Stack",
     labelKey: "about.stats.frontend.label",
     detailKey: "about.stats.frontend.detail",
     icon: "M16 18l6-6-6-6 M8 6l-6 6 6 6",
-    tags: ["Vue", "Nuxt", "Tailwind"],
+    tags: [],
     progress: null,
   },
   {
-    value: "Full-Stack",
-    labelKey: "about.stats.fullstack.label",
-    detailKey: "about.stats.fullstack.detail",
-    icon: "M3 5h18v6H3z M3 13h18v6H3z M7 8h.01 M7 16h.01",
-    tags: ["Node.js", "API", "SQL"],
-    progress: 35,
+    value: "Front-End",
+    labelKey: "about.stats.front.label",
+    detailKey: "about.stats.front.detail",
+    icon: "M3 5h18v12H3z M8 21h8 M12 17v4",
+    tags: [
+      "JavaScript",
+      "TypeScript",
+      "React.js",
+      "Vue.js",
+      "Nuxt.js",
+      "Next.js",
+    ],
+    progress: null,
+  },
+  {
+    value: "Back-End",
+    labelKey: "about.stats.back.label",
+    detailKey: "about.stats.back.detail",
+    icon: "M3 4h18v6H3z M3 14h18v6H3z M7 7h.01 M7 17h.01",
+    tags: ["Node.js", "Express.js", "NestJS", "REST APIs", "MongoDB", "SQL"],
+    progress: null,
   },
   {
     value: "5+",
     labelKey: "about.stats.projects.label",
     detailKey: "about.stats.projects.detail",
     icon: "M3 7h18v12H3z M9 7V5h6v2 M3 12h18",
-    tags: ["Portfolio", "Landing", "WordPress"],
+    tags: ["Portfolio", "Landing"],
     progress: null,
   },
   {
@@ -221,7 +252,6 @@ const stats = computed(() => [
     labelKey: "about.stats.years.label",
     detailKey: "about.stats.years.detail",
     icon: "M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
-    tags: ["HTML", "CSS", "JavaScript"],
     progress: null,
   },
 ]);
