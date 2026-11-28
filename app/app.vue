@@ -247,32 +247,41 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from "vue";
 import AndroidSection from "./components/AndroidSection.vue";
 import SkillsSection from "./components/SkillsSection.vue";
 import HeroSection from "./components/HeroSection.vue";
 import FooterSection from "./components/FooterSection.vue";
-import { messages } from "./i18n/messages";
+import { messages, type Lang, type Translate } from "~/i18n/messages";
 
-const isLoading = ref(false);
+const lang = ref<Lang>("en");
 
-const lang = ref("en");
-
-const t = (key) =>
-  key.split(".").reduce((o, k) => o?.[k], messages[lang.value]) ?? key;
+const t: Translate = (key: string): string => {
+  const value = key
+    .split(".")
+    .reduce<unknown>(
+      (o, k) => (o as Record<string, unknown> | undefined)?.[k],
+      messages[lang.value],
+    );
+  return typeof value === "string" ? value : key;
+};
 
 provide("lang", lang);
 provide("t", t);
 
 const menuOpen = ref(false);
 const activeId = ref("about");
-const navRef = ref(null);
+const navRef = ref<HTMLElement | null>(null);
+
 const pill = reactive({ x: 0, w: 0, show: false });
 
 const updatePill = () => {
-  const el = navRef.value?.querySelector(`[data-id="${activeId.value}"]`);
+  const el = navRef.value?.querySelector<HTMLElement>(
+    `[data-id="${activeId.value}"]`,
+  );
   if (!el) return;
+
   pill.x = el.offsetLeft;
   pill.w = el.offsetWidth;
   pill.show = true;
@@ -317,24 +326,27 @@ const links = [
   },
 ];
 
-let rafId;
+let rafId: number | undefined;
+
 let locked = false;
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const pick = (item, field) =>
+const ease = (x: number): number =>
+  x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const pick = (item: any, field: string) =>
   lang.value === "en" && item.en?.[field] ? item.en[field] : item[field];
 
-const goTo = (id) => {
+const goTo = (id: string) => {
   menuOpen.value = false;
   const el = document.getElementById(id);
   if (!el) return;
-  cancelAnimationFrame(rafId);
+  if (rafId !== undefined) cancelAnimationFrame(rafId);
+
   activeId.value = id;
   locked = true;
   const startY = window.scrollY;
   const dist = el.getBoundingClientRect().top - 96;
   const duration = Math.min(100, 50 + Math.abs(dist) * 0.25);
   const t0 = performance.now();
-  const step = (now) => {
+  const step = (now: number) => {
     const p = Math.min((now - t0) / duration, 1);
     window.scrollTo(0, startY + dist * ease(p));
     if (p < 1) rafId = requestAnimationFrame(step);
@@ -343,7 +355,7 @@ const goTo = (id) => {
   rafId = requestAnimationFrame(step);
 };
 
-let observer;
+let observer: IntersectionObserver | undefined;
 onMounted(() => {
   observer = new IntersectionObserver(
     (entries) => {
@@ -356,7 +368,7 @@ onMounted(() => {
   );
   links.forEach((l) => {
     const el = document.getElementById(l.id);
-    if (el) observer.observe(el);
+    if (el) observer?.observe(el);
   });
   nextTick(updatePill);
   window.addEventListener("resize", updatePill);
@@ -422,26 +434,36 @@ const projects = ref([
     demo: "https://ali-git-1.github.io/Personal-website/",
   },
 ]);
-const particleCanvas = ref(null);
-let animId = null,
-  handleResize = null,
-  handleMouseMove = null;
+const particleCanvas = ref<HTMLCanvasElement | null>(null);
+
+let animId: number | null = null;
+let handleResize: (() => void) | null = null;
+let handleMouseMove: ((e: MouseEvent) => void) | null = null;
 
 onMounted(() => {
   const canvas = particleCanvas.value;
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  let w = (canvas.width = canvas.parentElement.offsetWidth);
-  let h = (canvas.height = canvas.parentElement.offsetHeight);
+  if (!ctx) return;
+
+  const parent = canvas.parentElement!;
+  let w = (canvas.width = parent.offsetWidth);
+  let h = (canvas.height = parent.offsetHeight);
 
   handleResize = () => {
-    if (!canvas?.parentElement) return;
-    w = canvas.width = canvas.parentElement.offsetWidth;
-    h = canvas.height = canvas.parentElement.offsetHeight;
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    w = canvas.width = parent.offsetWidth;
+    h = canvas.height = parent.offsetHeight;
   };
   window.addEventListener("resize", handleResize);
 
-  const mouse = { x: null, y: null, radius: 120 };
+  const mouse: { x: number | null; y: number | null; radius: number } = {
+    x: null,
+    y: null,
+    radius: 120,
+  };
+
   handleMouseMove = (e) => {
     const rect = canvas.getBoundingClientRect();
     mouse.x = e.clientX - rect.left;
@@ -464,6 +486,7 @@ onMounted(() => {
     particles.forEach((p, i) => {
       p.x += p.vx;
       p.y += p.vy;
+
       if (p.x < 0 || p.x > w) p.vx *= -1;
       if (p.y < 0 || p.y > h) p.vy *= -1;
 
@@ -474,6 +497,7 @@ onMounted(() => {
 
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
+        if (!p2) continue;
         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
         if (dist < 110) {
           ctx.beginPath();
@@ -485,7 +509,7 @@ onMounted(() => {
         }
       }
 
-      if (mouse.x !== null) {
+      if (mouse.x !== null && mouse.y !== null) {
         const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
         if (mDist < mouse.radius) {
           ctx.beginPath();

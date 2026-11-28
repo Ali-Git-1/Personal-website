@@ -289,3 +289,6 @@ export const messages = {
     },
   },
 };
+export type Messages = typeof messages;
+export type Lang = keyof Messages;
+export type Translate = (key: string) => string;
