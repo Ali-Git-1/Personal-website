@@ -249,7 +249,6 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import AndroidSection from "./components/AndroidSection.vue";
 import SkillsSection from "./components/SkillsSection.vue";
 import HeroSection from "./components/HeroSection.vue";
 import FooterSection from "./components/FooterSection.vue";
@@ -303,11 +302,6 @@ const links = [
     en: "Skills",
     active: "bg-cyan-400/15 text-cyan-200 ring-cyan-300/30",
     icon: "M9 3v2 M15 3v2 M9 19v2 M15 19v2 M3 9h2 M3 15h2 M19 9h2 M19 15h2 M7 7h10v10H7z",
-  },
-  {
-    id: "android",
-    icon: "M8 3l1.5 2.5 M16 3l-1.5 2.5 M6 9a6 6 0 0 1 12 0v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9Z M9.5 13h.01 M14.5 13h.01",
-    active: "bg-emerald-400/10 text-emerald-300 ring-emerald-400/30",
   },
 
   {
