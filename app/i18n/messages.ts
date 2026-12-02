@@ -21,6 +21,7 @@ export const messages = {
         "پروژه‌هایی که صفر تا صد پیاده‌سازی شده‌اند و روی وب زنده هستند.",
       demo: "مشاهده آنلاین",
       github: "GitHub",
+      details: "جزئیات بیشتر",
     },
     about: {
       stats: {
@@ -163,6 +164,7 @@ export const messages = {
       subtitle: "Projects built from scratch and live on the web.",
       demo: "Live Demo",
       github: "GitHub",
+      details: "More details",
     },
     about: {
       stats: {

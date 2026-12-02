@@ -119,128 +119,7 @@
 
       <SkillsSection />
 
-      <AndroidSection />
-
-      <section
-        id="projects"
-        class="relative py-28 overflow-hidden bg-slate-950"
-      >
-        <canvas
-          ref="particleCanvas"
-          class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-60"
-        ></canvas>
-
-        <div
-          class="absolute -top-40 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"
-        ></div>
-        <div
-          class="absolute top-1/2 -left-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none animate-blob"
-        ></div>
-        <div
-          class="absolute -bottom-32 right-10 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none animate-pulse-slow"
-        ></div>
-
-        <div
-          class="absolute inset-0 bg-gradient-to-b from-slate-900 via-transparent to-slate-900 pointer-events-none"
-        ></div>
-
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-16">
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mb-4 shadow-sm shadow-emerald-500/20"
-            >
-              <span
-                class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"
-              ></span>
-              {{ t("projects.badge") }}
-            </div>
-            <h2
-              class="text-3xl font-extrabold text-white sm:text-4xl tracking-tight"
-            >
-              {{ t("projects.titleStart") }}
-              <span
-                class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent"
-                >{{ t("projects.titleAccent") }}</span
-              >
-            </h2>
-            <p class="mt-4 text-slate-400 text-sm sm:text-base">
-              {{ t("projects.subtitle") }}
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div
-              v-for="project in projects"
-              :key="project.title"
-              class="group relative bg-slate-900/60 backdrop-blur-xl border border-slate-800 hover:border-emerald-500/50 rounded-2xl overflow-hidden hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] transition-all duration-500 flex flex-col h-full hover:-translate-y-1.5"
-            >
-              <div
-                class="h-1 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              ></div>
-
-              <div
-                class="relative aspect-video bg-gradient-to-b from-slate-900 to-slate-950 flex items-center justify-center text-5xl group-hover:scale-105 transition-transform duration-500 border-b border-slate-800/60"
-              >
-                <div
-                  class="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                ></div>
-                <span class="relative drop-shadow-md select-none">{{
-                  project.icon
-                }}</span>
-              </div>
-
-              <div class="p-6 flex flex-col flex-grow text-start">
-                <h3
-                  class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors duration-300"
-                >
-                  {{ pick(project, "title") }}
-                </h3>
-                <p
-                  class="mt-3 text-slate-400 text-sm leading-relaxed flex-grow"
-                >
-                  {{ pick(project, "description") }}
-                </p>
-
-                <div class="mt-6 flex flex-wrap gap-1.5">
-                  <span
-                    v-for="tech in pick(project, 'techs')"
-                    :key="tech"
-                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950/80 text-emerald-300/80 border border-slate-800 group-hover:border-emerald-950 transition-colors"
-                  >
-                    {{ tech }}
-                  </span>
-                </div>
-
-                <div
-                  class="mt-6 grid grid-cols-2 gap-2.5 pt-4 border-t border-slate-800/60"
-                >
-                  <a
-                    v-if="project.demo"
-                    :href="project.demo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all duration-300 shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:scale-[1.02]"
-                  >
-                    <span>{{ t("projects.demo") }}</span>
-                    <span>↗</span>
-                  </a>
-
-                  <a
-                    v-if="project.github"
-                    :href="project.github"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all duration-300 hover:scale-[1.02]"
-                  >
-                    <span>{{ t("projects.github") }}</span>
-                    <span>{{ lang === "fa" ? "←" : "→" }}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <NuxtPage />
 
       <FooterSection />
     </div>
@@ -325,8 +204,6 @@ let rafId: number | undefined;
 let locked = false;
 const ease = (x: number): number =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const pick = (item: any, field: string) =>
-  lang.value === "en" && item.en?.[field] ? item.en[field] : item[field];
 
 const goTo = (id: string) => {
   menuOpen.value = false;
@@ -379,55 +256,6 @@ useHead({
   },
 });
 
-const projects = ref([
-  {
-    title: "فروشگاه آنلاین Monox",
-    en: {
-      title: "Monox Online Store",
-      description:
-        "An e-commerce site with smart categories, advanced product filters, a responsive UI, and cart management.",
-      techs: ["Vue.js", "Bootstrap", "JavaScript", "Responsive"],
-    },
-    description:
-      "وب‌سایت فروشگاهی با دسته‌بندی هوشمند، فیلتر پیشرفته محصولات، رابط کاربری ریسپانسیو و مدیریت سبد خرید.",
-    icon: "🛍️",
-    techs: ["Vue.js", "Bootstrap", "JavaScript", "Responsive"],
-    github: "https://github.com/Ali-Git-1/Monox",
-    demo: "https://ali-git-1.github.io/Monox/",
-  },
-  {
-    title: "وب‌سایت مقالات",
-    en: {
-      title: "Article Website",
-      description:
-        "A publishing and reading platform with clean design, structured categories, and an optimized user experience.",
-      techs: ["UI/UX", "CSS3", "JavaScript", "Vue.js"],
-    },
-
-    description:
-      "پلتفرم انتشار و مطالعه مقالات با طراحی تمیز، ساختار دسته‌بندی‌شده و بهینه‌سازی کامل برای تجربه کاربری.",
-    icon: "📰",
-    techs: ["Vue.js", "JavaScript", "CSS3", "UI/UX"],
-    github: "https://github.com/Ali-Git-1/Article-Website",
-    demo: "https://ali-git-1.github.io/Article-Website/",
-  },
-  {
-    title: "وب‌سایت و پورتفولیوی شخصی",
-    en: {
-      title: "Personal Portfolio Website",
-      description:
-        "An interactive portfolio with smooth animations, clean sections, and a modern architecture.",
-      techs: ["JavaScript", "Vite", "Tailwind CSS", "Vue 3"],
-    },
-
-    description:
-      "پورتفولیوی تعاملی با انیمیشن‌های نرم، بخش‌بندی پروژه‌ها و مهارت‌ها با معماری مدرن و تمیز.",
-    icon: "⚡",
-    techs: ["Vue 3", "Tailwind CSS", "Vite", "JavaScript"],
-    github: "https://github.com/Ali-Git-1/Personal-website",
-    demo: "https://ali-git-1.github.io/Personal-website/",
-  },
-]);
 const particleCanvas = ref<HTMLCanvasElement | null>(null);
 
 let animId: number | null = null;
