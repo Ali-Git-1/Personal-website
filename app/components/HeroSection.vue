@@ -33,6 +33,7 @@
           class="text-base min-[360px]:text-lg sm:text-4xl lg:text-4xl font-black text-white whitespace-nowrap sm:whitespace-normal"
         >
           {{ t("about.intro.greeting") }}
+          <br />
           <span
             :class="[
               'bg-clip-text text-transparent',
@@ -240,7 +241,7 @@ const stats = computed(() => [
     progress: null,
   },
   {
-    value: "5+",
+    value: "3+",
     labelKey: "about.stats.projects.label",
     detailKey: "about.stats.projects.detail",
     icon: "M3 7h18v12H3z M9 7V5h6v2 M3 12h18",
