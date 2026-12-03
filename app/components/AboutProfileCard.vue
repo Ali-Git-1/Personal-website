@@ -112,14 +112,24 @@
       </div>
 
       <a
-        href="/Personal-website/Ali-Arabpour-Resume.pdf"
+        href="/Personal-website/resume-persian.pdf"
         download
         class="resume-btn mt-6 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 py-3 font-bold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/20 active:translate-y-0"
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <path :d="icons.download" />
         </svg>
-        {{ t("profile.resume") }}
+        {{ t("profile.resumeFa") }}
+      </a>
+      <a
+        href="/Personal-website/resume-english.pdf"
+        download
+        class="resume-btn mt-6 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 py-3 font-bold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/20 active:translate-y-0"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path :d="icons.download" />
+        </svg>
+        {{ t("profile.resumeEn") }}
       </a>
     </div>
   </aside>

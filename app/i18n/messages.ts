@@ -75,7 +75,8 @@ export const messages = {
         phone: "تلفن",
         email: "ایمیل",
       },
-      resume: "دانلود رزومه",
+      resumeFa: "دانلود رزومه فارسی",
+      resumeEn: "دانلود رزومه انگلیسی",
     },
     faq: {
       title: "سؤالات متداول",
@@ -222,7 +223,8 @@ export const messages = {
         phone: "Phone",
         email: "Email",
       },
-      resume: "Download resume",
+      resumeFa: "Download resume Persian",
+      resumeEn: "Download resume English",
     },
     faq: {
       title: "Frequently asked questions",
