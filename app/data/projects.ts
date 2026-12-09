@@ -657,4 +657,295 @@ export const projects: Project[] = [
     github: "https://github.com/Ali-Git-1/Personal-website",
     demo: "https://ali-git-1.github.io/Personal-website/",
   },
+
+  {
+    id: "article-website",
+    featured: true,
+    fa: {
+      title: "Article Website | پلتفرم انتشار مقالات",
+      subtitle: "یک پلتفرم مدرن برای مطالعه و مدیریت مقالات با Next.js",
+      description:
+        "یک پلتفرم مدرن و واکنش‌گرا برای نمایش و مطالعه مقالات با استفاده از Next.js، React و TypeScript. شامل دسته‌بندی مقالات، جست‌وجو، صفحات اختصاصی مقاله، رابط ورود و ثبت‌نام، پروفایل کاربری و امکان ذخیره مقالات.",
+      intro: [
+        "Article Website یک پروژه وب در حوزه انتشار و نمایش محتوای متنی است که با هدف ایجاد تجربه‌ای ساده، مدرن و کاربرپسند برای مطالعه و جست‌وجوی مقالات توسعه داده شده است.",
+        "در این پروژه تلاش شده است امکانات اصلی یک پلتفرم مقالات، از جمله نمایش مقالات، دسته‌بندی موضوعی، جست‌وجو، مشاهده جزئیات هر مقاله و مدیریت تعاملات کاربر در قالب یک رابط کاربری منظم پیاده‌سازی شوند.",
+        "ساختار فرانت‌اند پروژه با Next.js، React و TypeScript توسعه داده شده و برای طراحی رابط کاربری از Tailwind CSS استفاده شده است.",
+        "این پروژه در حال حاضر یک نمونه‌کار فرانت‌اند است و قابلیت‌های مربوط به حساب کاربری و ذخیره مقالات با استفاده از منطق سمت کاربر و فضای ذخیره‌سازی مرورگر پیاده‌سازی شده‌اند.",
+      ],
+      sections: [
+        {
+          title: "نمایش و مطالعه مقالات",
+          items: [
+            "نمایش مقالات در قالب کارت‌های اختصاصی",
+            "صفحه جزئیات برای هر مقاله",
+            "نمایش عنوان، توضیحات، نویسنده و زمان مطالعه",
+            "استفاده از تصاویر اختصاصی برای مقالات",
+            "طراحی صفحات مطالعه با ساختار منظم",
+          ],
+        },
+        {
+          title: "دسته‌بندی و جست‌وجو",
+          items: [
+            "دسته‌بندی مقالات بر اساس موضوع",
+            "صفحات اختصاصی برای دسته‌بندی‌ها",
+            "امکان جست‌وجو و پیدا کردن مقالات",
+            "دسترسی آسان به موضوعات مختلف برنامه‌نویسی و فناوری",
+          ],
+        },
+        {
+          title: "حساب کاربری و تعاملات",
+          items: [
+            "صفحات ورود و ثبت‌نام کاربران",
+            "صفحه بازیابی رمز عبور",
+            "پروفایل اختصاصی کاربر",
+            "ذخیره و حذف مقالات از فهرست علاقه‌مندی‌ها",
+            "بررسی ورود کاربر پیش از ذخیره مقاله",
+            "ذخیره اطلاعات کاربر در مرورگر",
+          ],
+        },
+        {
+          title: "توسعه با Next.js و React",
+          paragraphs: [
+            "ساختار رابط کاربری با Next.js و React توسعه داده شده است. استفاده از معماری کامپوننت‌محور باعث شده بخش‌هایی مانند هدر، کارت مقالات، بخش دسته‌بندی‌ها و سایر قسمت‌های رابط کاربری به‌صورت مجزا سازمان‌دهی شوند.",
+            "از قابلیت‌های مسیریابی Next.js برای ایجاد صفحات مختلف پروژه، از جمله صفحه اصلی، مقالات، جزئیات مقاله، دسته‌بندی‌ها و صفحات حساب کاربری استفاده شده است.",
+          ],
+        },
+        {
+          title: "استفاده از TypeScript",
+          paragraphs: [
+            "TypeScript برای تعریف ساختار داده‌ها، مشخص‌کردن نوع مقالات و مدیریت دقیق‌تر اطلاعات مورد استفاده قرار گرفته است.",
+            "این کار به خوانایی بهتر کد، کاهش خطاهای رایج و نگهداری ساده‌تر بخش‌های مختلف پروژه کمک می‌کند.",
+          ],
+        },
+        {
+          title: "طراحی رابط کاربری",
+          paragraphs: [
+            "برای طراحی رابط کاربری از Tailwind CSS استفاده شده است. تمرکز طراحی روی سادگی، خوانایی محتوا، فاصله‌گذاری مناسب و واکنش‌گرایی در اندازه‌های مختلف صفحه بوده است.",
+            "همچنین از Lucide React برای نمایش آیکون‌های رابط کاربری استفاده شده است.",
+          ],
+        },
+        {
+          title: "مدیریت اطلاعات و احراز هویت",
+          paragraphs: [
+            "در نسخه فعلی، اطلاعات و وضعیت ورود کاربر با استفاده از localStorage و sessionStorage مرورگر مدیریت می‌شوند. برخی تعاملات نیز از طریق رویدادهای سمت کاربر کنترل می‌شوند.",
+            "این پیاده‌سازی برای ارائه یک نمونه تعاملی فرانت‌اند در نظر گرفته شده است و هنوز به بک‌اند یا پایگاه داده آنلاین متصل نیست.",
+          ],
+        },
+        {
+          title: "تصاویر و بهینه‌سازی",
+          items: [
+            "استفاده از تصاویر اختصاصی برای مقالات",
+            "تبدیل تصاویر به فرمت WebP",
+            "بهینه‌سازی حجم تصاویر",
+            "استفاده از قابلیت‌های تصویری Next.js",
+          ],
+        },
+        {
+          title: "انتشار و استقرار",
+          paragraphs: [
+            "نسخه آنلاین پروژه با استفاده از GitHub Pages منتشر شده است. برای تولید خروجی استاتیک از قابلیت Static Export در Next.js استفاده شده و فرایند ساخت و انتشار با GitHub Actions مدیریت می‌شود.",
+            "تنظیمات basePath و مسیر فایل‌های استاتیک نیز برای سازگاری پروژه با ساختار آدرس GitHub Pages در نظر گرفته شده‌اند.",
+          ],
+        },
+        {
+          title: "تکنولوژی‌ها و ابزارهای استفاده‌شده",
+          items: [
+            "Next.js 16",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Lucide React",
+            "Sharp",
+            "HTML5 و CSS3",
+            "Git و GitHub",
+            "GitHub Actions",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "این پروژه با چه تکنولوژی‌هایی توسعه داده شده است؟",
+          a: "ساختار پروژه با Next.js و React توسعه داده شده و TypeScript برای مدیریت نوع داده‌ها استفاده شده است. Tailwind CSS نیز برای طراحی رابط کاربری به کار رفته است.",
+        },
+        {
+          q: "آیا پروژه دارای بک‌اند و پایگاه داده است؟",
+          a: "خیر. نسخه فعلی یک نمونه‌کار فرانت‌اند است و هنوز به بک‌اند یا پایگاه داده آنلاین متصل نشده است.",
+        },
+        {
+          q: "اطلاعات کاربران چگونه ذخیره می‌شوند؟",
+          a: "در نسخه فعلی، اطلاعات مربوط به کاربر و برخی وضعیت‌های برنامه با استفاده از localStorage و sessionStorage مرورگر مدیریت می‌شوند.",
+        },
+        {
+          q: "آیا امکان ذخیره مقالات وجود دارد؟",
+          a: "بله. کاربران می‌توانند مقالات را به فهرست ذخیره‌شده خود اضافه یا از آن حذف کنند. برای استفاده از این قابلیت ابتدا باید وارد حساب کاربری شوند.",
+        },
+        {
+          q: "آیا پروژه واکنش‌گرا است؟",
+          a: "بله. رابط کاربری برای نمایش مناسب در موبایل، تبلت و دسکتاپ طراحی شده است.",
+        },
+        {
+          q: "پروژه چگونه منتشر شده است؟",
+          a: "نسخه آنلاین با استفاده از خروجی استاتیک Next.js روی GitHub Pages منتشر شده و GitHub Actions فرایند ساخت و انتشار را مدیریت می‌کند.",
+        },
+        {
+          q: "آیا سورس کد پروژه در دسترس است؟",
+          a: "بله. سورس کد پروژه به‌صورت عمومی در مخزن GitHub قرار گرفته است.",
+        },
+      ],
+    },
+    en: {
+      title: "Article Website | Modern Article Platform",
+      subtitle: "A modern article platform built with Next.js",
+      description:
+        "A modern and responsive article platform built with Next.js, React, and TypeScript. Featuring article categories, search functionality, dedicated article pages, authentication interfaces, user profiles, and article bookmarking.",
+      intro: [
+        "Article Website is a web project focused on publishing and presenting written content. It was developed to provide a simple, modern, and user-friendly experience for reading and discovering articles.",
+        "The project brings together essential features of an article platform, including article listings, category-based navigation, search, detailed article pages, and user interactions within an organized interface.",
+        "The frontend is developed with Next.js, React, and TypeScript, while Tailwind CSS is used for styling the user interface.",
+        "The current version is a frontend portfolio project. User account features and article bookmarking are implemented using client-side logic and browser storage.",
+      ],
+      sections: [
+        {
+          title: "Articles and Reading Experience",
+          items: [
+            "Article listings with dedicated cards",
+            "Individual article detail pages",
+            "Display of titles, descriptions, authors, and reading time",
+            "Dedicated images for articles",
+            "Organized article reading layouts",
+          ],
+        },
+        {
+          title: "Categories and Search",
+          items: [
+            "Articles organized by category",
+            "Dedicated category pages",
+            "Search functionality for discovering articles",
+            "Easy access to different programming and technology topics",
+          ],
+        },
+        {
+          title: "User Accounts and Interactions",
+          items: [
+            "User login and registration pages",
+            "Password recovery page",
+            "Dedicated user profile",
+            "Save and remove articles from bookmarks",
+            "Authentication check before saving articles",
+            "Browser-based user data storage",
+          ],
+        },
+        {
+          title: "Development with Next.js and React",
+          paragraphs: [
+            "The user interface is developed with Next.js and React. Its component-based architecture keeps elements such as the header, article cards, category sections, and other UI components organized and reusable.",
+            "Next.js routing is used to create different pages, including the homepage, articles, article details, categories, and user account pages.",
+          ],
+        },
+        {
+          title: "TypeScript",
+          paragraphs: [
+            "TypeScript is used to define data structures, specify article types, and manage project information more consistently.",
+            "This helps improve code readability, reduce common errors, and simplify maintenance.",
+          ],
+        },
+        {
+          title: "User Interface Design",
+          paragraphs: [
+            "Tailwind CSS is used to build the interface. The design focuses on simplicity, content readability, consistent spacing, and responsive layouts across different screen sizes.",
+            "Lucide React is also used for interface icons.",
+          ],
+        },
+        {
+          title: "Data and Authentication Management",
+          paragraphs: [
+            "In the current version, user information and authentication state are managed using browser localStorage and sessionStorage. Other interactions are handled through client-side logic.",
+            "This implementation is intended for an interactive frontend portfolio project and is not currently connected to a backend or online database.",
+          ],
+        },
+        {
+          title: "Images and Optimization",
+          items: [
+            "Dedicated images for articles",
+            "Image conversion to WebP format",
+            "Image size optimization",
+            "Next.js image features",
+          ],
+        },
+        {
+          title: "Deployment",
+          paragraphs: [
+            "The online version is deployed on GitHub Pages. Next.js Static Export is used to generate the static output, while GitHub Actions manages the build and deployment workflow.",
+            "The basePath and static asset paths are configured to support the GitHub Pages URL structure.",
+          ],
+        },
+        {
+          title: "Technologies and Tools Used",
+          items: [
+            "Next.js 16",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Lucide React",
+            "Sharp",
+            "HTML5 and CSS3",
+            "Git and GitHub",
+            "GitHub Actions",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "What technologies are used in this project?",
+          a: "The project is built with Next.js and React, with TypeScript for type management and Tailwind CSS for styling.",
+        },
+        {
+          q: "Does the project have a backend or database?",
+          a: "No. The current version is a frontend portfolio project and is not connected to a backend or online database.",
+        },
+        {
+          q: "How is user information stored?",
+          a: "In the current version, user information and some application states are managed using browser localStorage and sessionStorage.",
+        },
+        {
+          q: "Can users save articles?",
+          a: "Yes. Users can add articles to or remove them from their saved list. They must log in before using this feature.",
+        },
+        {
+          q: "Is the project responsive?",
+          a: "Yes. The interface is designed to work across mobile, tablet, and desktop screen sizes.",
+        },
+        {
+          q: "How is the project deployed?",
+          a: "The static Next.js export is deployed on GitHub Pages, with GitHub Actions managing the build and deployment process.",
+        },
+        {
+          q: "Is the source code available?",
+          a: "Yes. The project source code is publicly available on GitHub.",
+        },
+      ],
+    },
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Lucide React",
+      "Sharp",
+      "HTML5",
+      "CSS3",
+      "GitHub Actions",
+      "Static Export",
+      "Responsive Design",
+    ],
+    images: [
+      "/images/article-web/page.png",
+      "/images/article-web/Screenshot 2026-12-09 184258.png",
+      "/images/article-web/Screenshot 2026-12-09 184041.png",
+      "/images/article-web/Screenshot 2026-12-09 184108.png",
+      "/images/article-web/Screenshot 2026-12-09 184200.png",
+    ],
+    github: "https://github.com/Ali-Git-1/Article-WebsiteFull",
+    demo: "https://ali-git-1.github.io/Article-WebsiteFull/",
+  },
 ];
