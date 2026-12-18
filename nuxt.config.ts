@@ -13,13 +13,13 @@ export default defineNuxtConfig({
         dir: "rtl",
       },
 
-      title: "Ali Arabpour | Full-Stack Web Developer",
+      title: "علی عربپور | توسعه‌دهنده فول‌استک وب",
 
       meta: [
         {
           name: "description",
           content:
-            "Ali Arabpour - Full-Stack Web Developer specializing in modern web applications using React, Vue.js, TypeScript, Node.js and more.",
+            "علی عربپور، توسعه‌دهنده فول‌استک وب؛ فعال در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن با Vue.js، React، TypeScript، Node.js و فناوری‌های روز.",
         },
         {
           name: "author",

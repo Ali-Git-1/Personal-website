@@ -133,6 +133,7 @@ import SkillsSection from "./components/SkillsSection.vue";
 import HeroSection from "./components/HeroSection.vue";
 import FooterSection from "./components/FooterSection.vue";
 import { messages, type Lang, type Translate } from "~/i18n/messages";
+import { projects } from "~/data/projects";
 
 const route = useRoute();
 const router = useRouter();
@@ -271,7 +272,40 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", updatePill);
 });
 
+const currentProject = computed(() =>
+  projects.find((p) => p.id === route.params.id),
+);
+
+const pageTitle = computed(() => {
+  if (currentProject.value) {
+    return lang.value === "fa"
+      ? `${currentProject.value.fa.title} | علی عربپور`
+      : `${currentProject.value.en.title} | Ali Arabpour`;
+  }
+
+  return lang.value === "fa"
+    ? "علی عربپور | توسعه‌دهنده فول‌استک وب"
+    : "Ali Arabpour | Full-Stack Web Developer";
+});
+
+const pageDescription = computed(() => {
+  if (currentProject.value) {
+    return currentProject.value[lang.value].description;
+  }
+
+  return lang.value === "fa"
+    ? "علی عربپور، توسعه‌دهنده فول‌استک وب؛ متخصص طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن با Vue.js، React، TypeScript و Node.js."
+    : "Ali Arabpour, Full-Stack Web Developer specializing in modern web applications using Vue.js, React, TypeScript and Node.js.";
+});
+
 useHead({
+  title: pageTitle,
+  meta: [
+    {
+      name: "description",
+      content: pageDescription,
+    },
+  ],
   htmlAttrs: {
     lang: computed(() => lang.value),
     dir: computed(() => (lang.value === "fa" ? "rtl" : "ltr")),
