@@ -6,7 +6,31 @@ export default defineNuxtConfig({
   app: {
     baseURL: "/Personal-website/",
     buildAssetsDir: "assets",
+
     head: {
+      htmlAttrs: {
+        lang: "fa",
+        dir: "rtl",
+      },
+
+      title: "Ali Arabpour | Full-Stack Web Developer",
+
+      meta: [
+        {
+          name: "description",
+          content:
+            "Ali Arabpour - Full-Stack Web Developer specializing in modern web applications using React, Vue.js, TypeScript, Node.js and more.",
+        },
+        {
+          name: "author",
+          content: "Ali Arabpour",
+        },
+        {
+          name: "robots",
+          content: "index, follow",
+        },
+      ],
+
       link: [
         {
           rel: "icon",
