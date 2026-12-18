@@ -196,11 +196,12 @@ const t = inject("t");
 const lang = inject("lang");
 
 useSeoMeta({
-  title: "علی عرب پور | Ali Arabpour - برنامه‌نویس فرانت‌اند Vue و Nuxt",
+  title: "علی عربپور | توسعه‌دهنده فول‌استک وب",
   description:
-    "پورتفولیو و نمونه کارهای علی عرب پور (Ali Arabpour)، توسعه‌دهنده فرانت‌اند و وب مسلط به Vue.js ،Nuxt و Tailwind CSS.",
-  ogTitle: "علی عرب پور | Ali Arabpour",
-  ogDescription: "توسعه‌دهنده فرانت‌اند مسلط به اکوسیستم Vue و جاوااسکریپت",
+    "علی عربپور، توسعه‌دهنده فول‌استک وب؛ فعال در طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن با Vue.js، React، TypeScript، Node.js و فناوری‌های روز.",
+  ogTitle: "علی عربپور | توسعه‌دهنده فول‌استک وب",
+  ogDescription:
+    "نمونه‌کارها و پروژه‌های علی عربپور، توسعه‌دهنده فول‌استک وب در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن.",
 });
 
 const codeRainCanvas = ref(null);
