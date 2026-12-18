@@ -280,6 +280,7 @@ import {
   onMounted,
   onUnmounted,
   ref,
+  watch,
   type Ref,
 } from "vue";
 import { projects, type Project, type ProjectLocale } from "~/data/projects";
@@ -287,6 +288,8 @@ import type { Lang, Translate } from "~/i18n/messages";
 
 const lang = inject<Ref<Lang>>("lang")!;
 const t = inject<Translate>("t")!;
+const route = useRoute();
+const router = useRouter();
 
 const baseURL = useRuntimeConfig().app.baseURL;
 const src = (path: string): string => baseURL.replace(/\/$/, "") + path;
@@ -298,16 +301,28 @@ const slide = ref(0);
 const openFaq = ref<number | null>(null);
 
 const open = (p: Project): void => {
-  active.value = p;
-  slide.value = 0;
-  openFaq.value = null;
-  document.body.style.overflow = "hidden";
+  router.push(`/${lang.value}/projects/${p.id}`);
 };
 
 const close = (): void => {
-  active.value = null;
-  document.body.style.overflow = "";
+  router.push(`/${lang.value}/`);
 };
+
+watch(
+  () => route.params.id,
+  (id) => {
+    const project = projects.find((p) => p.id === id);
+
+    active.value = project ?? null;
+    slide.value = 0;
+    openFaq.value = null;
+
+    if (import.meta.client) {
+      document.body.style.overflow = project ? "hidden" : "";
+    }
+  },
+  { immediate: true },
+);
 
 const move = (dir: number): void => {
   if (!active.value) return;

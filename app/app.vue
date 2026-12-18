@@ -115,9 +115,10 @@
         </nav>
       </header>
 
-      <HeroSection />
-
-      <SkillsSection />
+      <template v-if="route.params.id === undefined">
+        <HeroSection />
+        <SkillsSection />
+      </template>
 
       <NuxtPage />
 
