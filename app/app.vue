@@ -63,7 +63,7 @@
                     ? 'bg-cyan-400 text-slate-950'
                     : 'text-slate-400 hover:text-white',
                 ]"
-                @click="lang = l"
+                @click="switchLanguage(l)"
               >
                 {{ l }}
               </button>
@@ -133,7 +133,19 @@ import HeroSection from "./components/HeroSection.vue";
 import FooterSection from "./components/FooterSection.vue";
 import { messages, type Lang, type Translate } from "~/i18n/messages";
 
-const lang = ref<Lang>("en");
+const route = useRoute();
+const router = useRouter();
+
+const lang = ref<Lang>(route.params.lang === "fa" ? "fa" : "en");
+
+watch(
+  () => route.params.lang,
+  (value) => {
+    if (value === "fa" || value === "en") {
+      lang.value = value;
+    }
+  },
+);
 
 const t: Translate = (key: string): string => {
   const value = key
@@ -147,6 +159,15 @@ const t: Translate = (key: string): string => {
 
 provide("lang", lang);
 provide("t", t);
+
+const switchLanguage = (nextLang: string) => {
+  if (nextLang !== "fa" && nextLang !== "en") return;
+  if (nextLang === lang.value) return;
+
+  router.push({
+    path: route.fullPath.replace(/^\/(fa|en)(?=\/|$)/, `/${nextLang}`),
+  });
+};
 
 const menuOpen = ref(false);
 const activeId = ref("about");

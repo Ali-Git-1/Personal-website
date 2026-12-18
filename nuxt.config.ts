@@ -44,7 +44,17 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/"],
+      routes: [
+        "/",
+        "/fa/",
+        "/en/",
+        "/fa/projects/monox",
+        "/en/projects/monox",
+        "/fa/projects/personal-portfolio",
+        "/en/projects/personal-portfolio",
+        "/fa/projects/article-website",
+        "/en/projects/article-website",
+      ],
     },
   },
 });
