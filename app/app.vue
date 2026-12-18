@@ -298,6 +298,34 @@ const pageDescription = computed(() => {
     : "Ali Arabpour, Full-Stack Web Developer specializing in modern web applications using Vue.js, React, TypeScript and Node.js.";
 });
 
+const siteOrigin = "https://ali-git-1.github.io";
+const basePath = useRuntimeConfig().app.baseURL.replace(/\/$/, "");
+
+const canonicalUrl = computed(() => `${siteOrigin}${basePath}${route.path}`);
+
+const alternateUrls = computed(() => {
+  const faPath = route.path.replace(/^\/(fa|en)(?=\/|$)/, "/fa");
+  const enPath = route.path.replace(/^\/(fa|en)(?=\/|$)/, "/en");
+
+  return [
+    {
+      rel: "alternate",
+      hreflang: "fa",
+      href: `${siteOrigin}${basePath}${faPath}`,
+    },
+    {
+      rel: "alternate",
+      hreflang: "en",
+      href: `${siteOrigin}${basePath}${enPath}`,
+    },
+    {
+      rel: "alternate",
+      hreflang: "x-default",
+      href: `${siteOrigin}${basePath}${enPath}`,
+    },
+  ];
+});
+
 useHead({
   title: pageTitle,
   meta: [
@@ -306,10 +334,39 @@ useHead({
       content: pageDescription,
     },
   ],
+  link: computed(() => [
+    {
+      rel: "canonical",
+      href: canonicalUrl.value,
+    },
+    ...alternateUrls.value,
+  ]),
   htmlAttrs: {
     lang: computed(() => lang.value),
     dir: computed(() => (lang.value === "fa" ? "rtl" : "ltr")),
   },
+});
+
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "علی عربپور",
+        alternateName: ["Ali Arabpour", "علی عرب پور"],
+        url: "https://ali-git-1.github.io/Personal-website/",
+        jobTitle: "توسعه‌دهنده فول‌استک وب",
+        description:
+          "علی عربپور، توسعه‌دهنده فول‌استک وب و فعال در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن.",
+        sameAs: [
+          "https://github.com/Ali-Git-1",
+          "https://www.linkedin.com/in/ali-arabpour-b6b10343b/",
+        ],
+      }),
+    },
+  ],
 });
 
 const particleCanvas = ref<HTMLCanvasElement | null>(null);

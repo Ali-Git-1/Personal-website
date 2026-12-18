@@ -1,2 +1,5 @@
-User-Agent: *
-Disallow:
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ali-git-1.github.io/Personal-website/sitemap.xml

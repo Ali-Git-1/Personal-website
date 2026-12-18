@@ -1,0 +1,62 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/fa/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/" />
+  </url>
+
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/" />
+  </url>
+
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/fa/projects/monox</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/projects/monox" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/projects/monox" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/projects/monox" />
+  </url>
+
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/en/projects/monox</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/projects/monox" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/projects/monox" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/projects/monox" />
+  </url>
+
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/fa/projects/personal-portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/projects/personal-portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/projects/personal-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/projects/personal-portfolio" />
+  </url>
+
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/en/projects/personal-portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/projects/personal-portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/projects/personal-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/projects/personal-portfolio" />
+  </url>
+
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/fa/projects/article-website</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/projects/article-website" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/projects/article-website" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/projects/article-website" />
+  </url>
+
+  <url>
+    <loc>https://ali-git-1.github.io/Personal-website/en/projects/article-website</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-git-1.github.io/Personal-website/fa/projects/article-website" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-git-1.github.io/Personal-website/en/projects/article-website" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-git-1.github.io/Personal-website/en/projects/article-website" />
+  </url>
+</urlset>
