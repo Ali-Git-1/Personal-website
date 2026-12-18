@@ -195,15 +195,6 @@ const imageError = ref(false);
 const t = inject("t");
 const lang = inject("lang");
 
-useSeoMeta({
-  title: "علی عربپور | توسعه‌دهنده فول‌استک وب",
-  description:
-    "علی عربپور، توسعه‌دهنده فول‌استک وب؛ فعال در طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن با Vue.js، React، TypeScript، Node.js و فناوری‌های روز.",
-  ogTitle: "علی عربپور | توسعه‌دهنده فول‌استک وب",
-  ogDescription:
-    "نمونه‌کارها و پروژه‌های علی عربپور، توسعه‌دهنده فول‌استک وب در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن.",
-});
-
 const codeRainCanvas = ref(null);
 let stopCodeRain = null;
 

@@ -309,17 +309,17 @@ const alternateUrls = computed(() => {
 
   return [
     {
-      rel: "alternate",
+      rel: "alternate" as const,
       hreflang: "fa",
       href: `${siteOrigin}${basePath}${faPath}`,
     },
     {
-      rel: "alternate",
+      rel: "alternate" as const,
       hreflang: "en",
       href: `${siteOrigin}${basePath}${enPath}`,
     },
     {
-      rel: "alternate",
+      rel: "alternate" as const,
       hreflang: "x-default",
       href: `${siteOrigin}${basePath}${enPath}`,
     },
@@ -332,6 +332,22 @@ useHead({
     {
       name: "description",
       content: pageDescription,
+    },
+    {
+      property: "og:title",
+      content: pageTitle,
+    },
+    {
+      property: "og:description",
+      content: pageDescription,
+    },
+    {
+      property: "og:type",
+      content: "website",
+    },
+    {
+      property: "og:locale",
+      content: computed(() => (lang.value === "fa" ? "fa_IR" : "en_US")),
     },
   ],
   link: computed(() => [
