@@ -14,7 +14,7 @@ const toggle = (i) => {
 
 <template>
   <div class="faq">
-    <h3 class="faq-title">{{ t("faq.title") }}</h3>
+    <h2 class="faq-title">{{ t("faq.title") }}</h2>
 
     <div
       v-for="i in count"

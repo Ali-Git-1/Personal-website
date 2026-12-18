@@ -112,9 +112,9 @@
         >
           <div class="mb-6 flex items-start justify-between gap-4">
             <div class="text-start">
-              <h3 class="text-2xl font-bold text-white sm:text-3xl">
+              <h2 class="text-2xl font-bold text-white sm:text-3xl">
                 {{ locale(active).title }}
-              </h3>
+              </h2>
               <p class="mt-2 text-emerald-300/90">
                 {{ locale(active).subtitle }}
               </p>

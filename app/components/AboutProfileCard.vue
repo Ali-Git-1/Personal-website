@@ -36,7 +36,7 @@
       ></span>
 
       <div class="flex flex-col items-center text-center">
-        <h2 class="text-xl font-black text-white">{{ t("profile.name") }}</h2>
+        <p class="text-xl font-black text-white">{{ t("profile.name") }}</p>
 
         <p class="mt-1 text-sm text-emerald-300">{{ t("profile.role") }}</p>
 

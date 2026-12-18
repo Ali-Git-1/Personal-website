@@ -51,7 +51,7 @@ export const messages = {
 
       intro: {
         greeting: "سلام، علی هستم؛",
-        role: "توسعه‌دهنده وب و نرم‌افزار",
+        role: "توسعه‌دهنده فول‌استک وب",
         paragraph:
           "به طراحی و توسعه محصولات نرم‌افزاری مدرن، کاربردی و مقیاس‌پذیر علاقه‌مندم. تمرکز من بر ساخت تجربه‌های کاربری جذاب، توسعه رابط‌های کاربری پویا و پیاده‌سازی منطق سمت سرور است. در مسیر توسعه پروژه‌هایم از فناوری‌هایی مانند JavaScript، TypeScript، Vue.js، Nuxt.js، React و Next.js در بخش فرانت‌اند و Node.js، Express.js، NestJS و MongoDB در بخش بک‌اند استفاده می‌کنم. برای من برنامه‌نویسی تنها به نوشتن کد محدود نمی‌شود؛ بلکه درک معماری پروژه، انتخاب راهکارهای مناسب، بهینه‌سازی عملکرد و توجه به کیفیت و امنیت نرم‌افزار اهمیت زیادی دارد. همواره تلاش می‌کنم با یادگیری مستمر، تجربه عملی و حل مسائل واقعی، مهارت‌هایم را گسترش دهم و ایده‌ها را به محصولات نرم‌افزاری قابل اعتماد تبدیل کنم.",
       },
@@ -196,7 +196,7 @@ export const messages = {
 
       intro: {
         greeting: "Hi, I'm Ali",
-        role: " — A Web & Software Developer",
+        role: "— A Full-Stack Web Developer",
         paragraph:
           "I'm passionate about designing and developing modern, practical, and scalable software products. My focus is on creating engaging user experiences, building dynamic user interfaces, and implementing server-side logic. Throughout my development journey, I work with technologies such as JavaScript, TypeScript, Vue.js, Nuxt.js, React, and Next.js on the frontend, as well as Node.js, Express.js, NestJS, and MongoDB on the backend. For me, programming goes beyond simply writing code. Understanding software architecture, choosing the right solutions, optimizing performance, and maintaining software quality and security are equally important. I continuously strive to expand my skills through ongoing learning, hands-on experience, and solving real-world problems, turning ideas into reliable software products.",
       },
