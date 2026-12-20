@@ -17,7 +17,7 @@
             @click.prevent="goTo('about')"
           >
             <span
-              class="font-['Allura'] text-4xl font-normal tracking-wide bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-400 bg-clip-text text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.6)]"
+              class="font-['Allura'] text-3xl sm:text-4xl font-normal tracking-wide bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-400 bg-clip-text text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.6)]"
             >
               Ali Arabpour
             </span>
@@ -257,28 +257,34 @@ let locked = false;
 const ease = (x: number): number =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-const goTo = (id: string) => {
+const goTo = async (id: string) => {
   menuOpen.value = false;
+
+  if (rafId !== undefined) {
+    cancelAnimationFrame(rafId);
+    rafId = undefined;
+  }
+
+  await nextTick();
 
   const el = document.getElementById(id);
   if (!el) return;
-
-  if (rafId !== undefined) cancelAnimationFrame(rafId);
 
   activeId.value = id;
   locked = true;
 
   const startY = window.scrollY;
-  const targetY = startY + el.getBoundingClientRect().top - 110;
+  const isMobile = window.innerWidth < 1024;
+  const offset = isMobile ? 90 : 110;
+
+  const targetY = Math.max(0, startY + el.getBoundingClientRect().top - offset);
 
   const distance = targetY - startY;
   const duration = Math.min(1400, Math.max(700, Math.abs(distance) * 0.65));
-
   const startTime = performance.now();
 
   const step = (now: number) => {
     const progress = Math.min((now - startTime) / duration, 1);
-
     const eased = 1 - Math.pow(1 - progress, 4);
 
     window.scrollTo(0, startY + distance * eased);
