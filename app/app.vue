@@ -6,20 +6,21 @@
         isSwitching ? 'scale-[0.98] blur-[2px]' : 'scale-100 blur-0',
       ]"
     >
-      <header class="sticky inset-x-0 top-5 z-50 px-3 sm:px-6">
+      <header class="sticky top-5 z-50 mx-auto w-[92%] max-w-7xl">
         <div
-          class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-cyan-400/20 bg-slate-950/70 px-3 py-2 shadow-lg shadow-cyan-500/5 backdrop-blur-md"
+          class="mx-auto flex min-h-[76px] max-w-6xl items-center justify-between gap-4 rounded-2xl border border-cyan-400/20 bg-slate-950/80 px-5 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.25),0_0_20px_rgba(6,182,212,0.06)] backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/35"
         >
           <a
             href="#about"
             dir="ltr"
-            class="text-lg font-extrabold tracking-tight"
+            class="group text-xl font-black tracking-tight transition-all duration-300 hover:scale-105"
             @click.prevent="goTo('about')"
           >
             <span
-              class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent"
-              >&lt;NinjaCoder /&gt;</span
+              class="font-['Allura'] text-4xl font-normal tracking-wide bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-400 bg-clip-text text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.6)]"
             >
+              Ali Arabpour
+            </span>
           </a>
 
           <nav class="hidden items-center gap-1 lg:flex">
@@ -28,10 +29,11 @@
               :key="link.id"
               :href="'#' + link.id"
               :class="[
-                'flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm transition-all duration-300',
+                'flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-300',
                 activeId === link.id
-                  ? link.active + ' ring-1'
-                  : 'text-slate-400 hover:bg-white/5 hover:text-white',
+                  ? link.active +
+                    ' ring-1 ring-cyan-400/30 shadow-[0_0_15px_rgba(6,182,212,0.12)]'
+                  : 'text-slate-400 hover:bg-cyan-400/5 hover:text-cyan-300 hover:shadow-[0_0_12px_rgba(6,182,212,0.08)]',
               ]"
               @click.prevent="goTo(link.id)"
             >
@@ -503,6 +505,7 @@ onUnmounted(() => {
 </script>
 
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Allura&display=swap");
 html {
   scroll-behavior: smooth;
 }

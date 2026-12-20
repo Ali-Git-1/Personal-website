@@ -1,5 +1,8 @@
 <template>
-  <section id="about" class="relative pt-10 pb-20 md:pt-16 md:pb-32 overflow-hidden">
+  <section
+    id="about"
+    class="relative pt-10 pb-20 md:pt-16 md:pb-32 overflow-hidden"
+  >
     <canvas
       ref="codeRainCanvas"
       class="absolute inset-0 w-full h-full opacity-15 pointer-events-none"
@@ -17,14 +20,6 @@
       <AboutProfileCard
         class="order-3 lg:order-none lg:col-start-1 lg:row-span-3 lg:row-start-1"
       />
-
-      <p
-        class="order-1 text-center text-3xl sm:text-4xl lg:order-none lg:col-start-2 lg:row-start-1 lg:text-5xl font-black text-white leading-tight"
-      >
-        <span class="glitch-wrapper block" dir="ltr" data-text="Ali Arabpour">
-          <span class="glitch-text text-emerald-400">Ali Arabpour</span>
-        </span>
-      </p>
 
       <div
         class="relative rounded-2xl border border-emerald-500/20 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-8 shadow-xl shadow-emerald-500/5 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-2"
