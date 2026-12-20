@@ -17,13 +17,13 @@
             @click.prevent="goTo('about')"
           >
             <span
-              class="font-['Allura'] text-3xl sm:text-4xl font-normal tracking-wide bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-400 bg-clip-text text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.6)]"
+              class="whitespace-nowrap font-['Allura'] text-[19px] sm:text-4xl font-normal tracking-normal bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-400 bg-clip-text text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.6)]"
             >
               Ali Arabpour
             </span>
           </a>
 
-          <nav ref="navRef" class="relative hidden items-center gap-1 lg:flex">
+          <nav ref="navRef" class="relative flex items-center gap-0.5 lg:gap-1">
             <span
               class="pointer-events-none absolute left-0 top-1/2 z-0 h-[calc(100%-8px)] rounded-xl border border-cyan-300/30 bg-gradient-to-r from-emerald-400/10 to-cyan-400/10 shadow-[0_0_18px_rgba(6,182,212,0.16)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               :style="{
@@ -38,7 +38,7 @@
               :data-id="link.id"
               :href="'#' + link.id"
               :class="[
-                'flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-300',
+                'flex shrink-0 items-center justify-center gap-0 rounded-lg px-2 py-2 text-[10px] font-medium transition-all duration-300 sm:gap-2 sm:rounded-xl sm:px-3.5 sm:py-2.5 sm:text-sm',
                 activeId === link.id
                   ? link.active +
                     ' ring-1 ring-cyan-400/30 shadow-[0_0_15px_rgba(6,182,212,0.12)]'
@@ -47,7 +47,7 @@
               @click.prevent="goTo(link.id)"
             >
               <svg
-                class="hidden h-4 w-4 xl:block"
+                class="h-4 w-4"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -58,7 +58,9 @@
               >
                 <path :d="link.icon" />
               </svg>
-              {{ t("nav." + link.id) }}
+              <span class="hidden sm:inline">
+                {{ t("nav." + link.id) }}
+              </span>
             </a>
           </nav>
 
@@ -76,7 +78,7 @@
                 v-for="l in ['fa', 'en']"
                 :key="l"
                 type="button"
-                class="relative z-10 w-10 rounded-full py-1.5 text-xs font-black uppercase transition-colors duration-300"
+                class="relative z-10 w-8 sm:w-10 rounded-full py-1 text-[11px] sm:py-1.5 sm:text-xs font-black uppercase transition-colors duration-300"
                 :class="
                   lang === l
                     ? 'text-slate-950'
@@ -88,51 +90,8 @@
                 {{ l }}
               </button>
             </div>
-
-            <button
-              type="button"
-              class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-slate-300 lg:hidden"
-              :aria-label="t('header.menu')"
-              @click="menuOpen = !menuOpen"
-            >
-              <svg
-                class="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path
-                  :d="
-                    menuOpen
-                      ? 'M6 6l12 12 M18 6 6 18'
-                      : 'M4 7h16 M4 12h16 M4 17h16'
-                  "
-                />
-              </svg>
-            </button>
           </div>
         </div>
-
-        <nav
-          v-if="menuOpen"
-          class="mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-2xl border border-cyan-400/20 bg-slate-950/90 p-2 backdrop-blur-md lg:hidden"
-        >
-          <a
-            v-for="link in links"
-            :key="link.id"
-            :href="'#' + link.id"
-            :class="[
-              'rounded-xl px-4 py-3 text-sm',
-              activeId === link.id ? link.active : 'text-slate-300',
-            ]"
-            @click.prevent="goTo(link.id)"
-          >
-            {{ t("nav." + link.id) }}
-          </a>
-        </nav>
       </header>
 
       <template v-if="route.params.id === undefined">
