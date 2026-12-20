@@ -598,9 +598,9 @@ onUnmounted(() => {
   transform: translateY(45px) scale(0.98);
   filter: blur(6px);
   transition:
-    opacity 1.5s ease,
-    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.5s ease;
+    opacity 2s ease,
+    transform 2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 2s ease;
 }
 
 .scroll-reveal.is-visible {
