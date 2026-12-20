@@ -23,10 +23,19 @@
             </span>
           </a>
 
-          <nav class="hidden items-center gap-1 lg:flex">
+          <nav ref="navRef" class="relative hidden items-center gap-1 lg:flex">
+            <span
+              class="pointer-events-none absolute left-0 top-1/2 z-0 h-[calc(100%-8px)] rounded-xl border border-cyan-300/30 bg-gradient-to-r from-emerald-400/10 to-cyan-400/10 shadow-[0_0_18px_rgba(6,182,212,0.16)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              :style="{
+                width: `${pill.w}px`,
+                transform: `translate(${pill.x}px, -50%)`,
+                opacity: pill.show ? 1 : 0,
+              }"
+            ></span>
             <a
               v-for="link in links"
               :key="link.id"
+              :data-id="link.id"
               :href="'#' + link.id"
               :class="[
                 'flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-300',
@@ -248,7 +257,6 @@ let locked = false;
 const ease = (x: number): number =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-
 const goTo = (id: string) => {
   menuOpen.value = false;
 
@@ -261,14 +269,10 @@ const goTo = (id: string) => {
   locked = true;
 
   const startY = window.scrollY;
-  const targetY =
-    startY + el.getBoundingClientRect().top - 110;
+  const targetY = startY + el.getBoundingClientRect().top - 110;
 
   const distance = targetY - startY;
-  const duration = Math.min(
-    1400,
-    Math.max(700, Math.abs(distance) * 0.65),
-  );
+  const duration = Math.min(1400, Math.max(700, Math.abs(distance) * 0.65));
 
   const startTime = performance.now();
 
@@ -290,7 +294,6 @@ const goTo = (id: string) => {
 
   rafId = requestAnimationFrame(step);
 };
-
 
 let observer: IntersectionObserver | undefined;
 onMounted(() => {
