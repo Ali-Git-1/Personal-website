@@ -1,5 +1,9 @@
 <template>
-  <section id="projects" class="relative overflow-hidden bg-slate-950 py-28">
+  <section
+    id="projects"
+    ref="projectsSection"
+    class="relative overflow-hidden bg-slate-950 py-28 scroll-reveal"
+  >
     <!-- Background Effects -->
     <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       <!-- Grid Pattern -->
@@ -345,6 +349,41 @@ onBeforeUnmount(() => {
 });
 
 const particleCanvas = ref<HTMLCanvasElement | null>(null);
+const projectsSection = ref<HTMLElement | null>(null);
+let revealObserver: IntersectionObserver | null = null;
+
+onMounted(() => {
+  const section = projectsSection.value;
+  if (!section) return;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (reduceMotion) {
+    section.classList.add("is-visible");
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    { threshold: 0.1 },
+  );
+
+  revealObserver.observe(section);
+});
+
+onUnmounted(() => {
+  revealObserver?.disconnect();
+});
 
 let animId: number | null = null;
 let handleResize: (() => void) | null = null;
