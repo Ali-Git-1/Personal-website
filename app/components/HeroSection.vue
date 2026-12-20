@@ -1,7 +1,7 @@
 <template>
   <section
     id="about"
-    class="relative pt-10 pb-20 md:pt-16 md:pb-32 overflow-hidden"
+    class="relative pt-10 pb-20 md:pt-16 md:pb-32 overflow-hidden scroll-reveal"
   >
     <canvas
       ref="codeRainCanvas"
@@ -192,6 +192,7 @@ const lang = inject("lang");
 
 const codeRainCanvas = ref(null);
 let stopCodeRain = null;
+let revealObserver = null;
 
 const selectedIndex = ref(0);
 
@@ -393,13 +394,36 @@ onMounted(() => {
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+
   if (codeRainCanvas.value && !reduceMotion) {
     stopCodeRain = startCodeRain(codeRainCanvas.value);
+  }
+
+  const section = document.querySelector(".scroll-reveal");
+
+  if (section) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          } else {
+            entry.target.classList.remove("is-visible");
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+      },
+    );
+
+    revealObserver.observe(section);
   }
 });
 
 onUnmounted(() => {
   stopCodeRain?.();
+  revealObserver?.disconnect();
 });
 </script>
 
@@ -566,6 +590,31 @@ onUnmounted(() => {
     opacity: 0.7;
     transform: translate(2px, 0);
     clip-path: inset(70% 0 5% 0);
+  }
+}
+/* Scroll Reveal Animation */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(45px) scale(0.98);
+  filter: blur(6px);
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.5s ease;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 </style>

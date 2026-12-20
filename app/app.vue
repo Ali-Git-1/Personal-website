@@ -248,26 +248,49 @@ let locked = false;
 const ease = (x: number): number =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
+
 const goTo = (id: string) => {
   menuOpen.value = false;
+
   const el = document.getElementById(id);
   if (!el) return;
+
   if (rafId !== undefined) cancelAnimationFrame(rafId);
 
   activeId.value = id;
   locked = true;
+
   const startY = window.scrollY;
-  const dist = el.getBoundingClientRect().top - 96;
-  const duration = Math.min(100, 50 + Math.abs(dist) * 0.25);
-  const t0 = performance.now();
+  const targetY =
+    startY + el.getBoundingClientRect().top - 110;
+
+  const distance = targetY - startY;
+  const duration = Math.min(
+    1400,
+    Math.max(700, Math.abs(distance) * 0.65),
+  );
+
+  const startTime = performance.now();
+
   const step = (now: number) => {
-    const p = Math.min((now - t0) / duration, 1);
-    window.scrollTo(0, startY + dist * ease(p));
-    if (p < 1) rafId = requestAnimationFrame(step);
-    else locked = false;
+    const progress = Math.min((now - startTime) / duration, 1);
+
+    const eased = 1 - Math.pow(1 - progress, 4);
+
+    window.scrollTo(0, startY + distance * eased);
+
+    if (progress < 1) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      window.scrollTo(0, targetY);
+      locked = false;
+      rafId = undefined;
+    }
   };
+
   rafId = requestAnimationFrame(step);
 };
+
 
 let observer: IntersectionObserver | undefined;
 onMounted(() => {
