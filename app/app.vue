@@ -153,10 +153,20 @@ const switchLanguage = async (nextLang: string) => {
   await router.push({
     path: route.fullPath.replace(/^\/(fa|en)(?=\/|$)/, `/${nextLang}`),
   });
+  await nextTick();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(updatePill);
+  });
 
   await new Promise((resolve) => setTimeout(resolve, 550));
 
   isSwitching.value = false;
+
+  await new Promise((resolve) => setTimeout(resolve, 550));
+  await nextTick();
+
+  updatePill();
 };
 
 const menuOpen = ref(false);
@@ -166,17 +176,26 @@ const navRef = ref<HTMLElement | null>(null);
 const pill = reactive({ x: 0, w: 0, show: false });
 
 const updatePill = () => {
-  const el = navRef.value?.querySelector<HTMLElement>(
-    `[data-id="${activeId.value}"]`,
-  );
-  if (!el) return;
+  const nav = navRef.value;
+  const el = nav?.querySelector<HTMLElement>(`[data-id="${activeId.value}"]`);
 
-  pill.x = el.offsetLeft;
-  pill.w = el.offsetWidth;
+  if (!nav || !el) return;
+
+  const navRect = nav.getBoundingClientRect();
+  const elRect = el.getBoundingClientRect();
+
+  pill.x = elRect.left - navRect.left;
+  pill.w = elRect.width;
   pill.show = true;
 };
 
-watch([activeId, lang], () => nextTick(updatePill));
+watch([activeId, lang], async () => {
+  await nextTick();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(updatePill);
+  });
+});
 
 const links = [
   {
