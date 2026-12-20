@@ -1,7 +1,8 @@
 <template>
   <section
     id="skills"
-    class="relative py-24 bg-slate-950/70 border-y border-slate-800/80 overflow-hidden"
+    ref="skillsSection"
+    class="relative py-24 bg-slate-950/70 border-y border-slate-800/80 overflow-hidden scroll-reveal"
   >
     <div
       class="absolute top-6 left-10 text-8xl font-mono text-emerald-400/20 select-none pointer-events-none font-black float-slow"
@@ -117,6 +118,8 @@
 </template>
 
 <script setup>
+const skillsSection = ref(null);
+let revealObserver = null;
 const t = inject("t");
 const activeTab = ref("frontend");
 
@@ -202,6 +205,38 @@ const groups = computed(() => [
 const activeGroup = computed(
   () => groups.value.find((g) => g.key === activeTab.value) ?? groups.value[0],
 );
+onMounted(() => {
+  const section = skillsSection.value;
+  if (!section) return;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (reduceMotion) {
+    section.classList.add("is-visible");
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    { threshold: 0.1 },
+  );
+
+  revealObserver.observe(section);
+});
+
+onUnmounted(() => {
+  revealObserver?.disconnect();
+});
 </script>
 
 <style>
