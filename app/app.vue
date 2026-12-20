@@ -1,7 +1,10 @@
 <template>
   <div>
     <div
-      class="min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900"
+      :class="[
+        'min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900 transition-all duration-500 ease-in-out',
+        isSwitching ? 'scale-[0.98] blur-[2px]' : 'scale-100 blur-0',
+      ]"
     >
       <header class="fixed inset-x-0 top-5 z-50 px-3 sm:px-6">
         <div
@@ -139,6 +142,7 @@ const route = useRoute();
 const router = useRouter();
 
 const lang = ref<Lang>(route.params.lang === "fa" ? "fa" : "en");
+const isSwitching = ref(false);
 
 watch(
   () => route.params.lang,
@@ -162,13 +166,21 @@ const t: Translate = (key: string): string => {
 provide("lang", lang);
 provide("t", t);
 
-const switchLanguage = (nextLang: string) => {
+const switchLanguage = async (nextLang: string) => {
   if (nextLang !== "fa" && nextLang !== "en") return;
-  if (nextLang === lang.value) return;
+  if (nextLang === lang.value || isSwitching.value) return;
 
-  router.push({
+  isSwitching.value = true;
+
+  await new Promise((resolve) => setTimeout(resolve, 850));
+
+  await router.push({
     path: route.fullPath.replace(/^\/(fa|en)(?=\/|$)/, `/${nextLang}`),
   });
+
+  await new Promise((resolve) => setTimeout(resolve, 550));
+
+  isSwitching.value = false;
 };
 
 const menuOpen = ref(false);
