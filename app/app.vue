@@ -282,11 +282,31 @@ const goTo = async (id: string) => {
 let observer: IntersectionObserver | undefined;
 onMounted(() => {
   observer = new IntersectionObserver(
-    (entries) => {
+    () => {
       if (locked) return;
-      entries.forEach((e) => {
-        if (e.isIntersecting) activeId.value = e.target.id;
-      });
+
+      const center = window.innerHeight / 2;
+
+      const currentSection = links
+        .map((link) => document.getElementById(link.id))
+        .filter((el): el is HTMLElement => el !== null)
+        .map((el) => {
+          const rect = el.getBoundingClientRect();
+
+          const distance =
+            center < rect.top
+              ? rect.top - center
+              : center > rect.bottom
+                ? center - rect.bottom
+                : 0;
+
+          return { id: el.id, distance };
+        })
+        .sort((a, b) => a.distance - b.distance)[0];
+
+      if (currentSection) {
+        activeId.value = currentSection.id;
+      }
     },
     { rootMargin: "-45% 0px -50% 0px" },
   );
