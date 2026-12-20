@@ -1,5 +1,5 @@
 <template>
-  <section id="about" class="relative py-20 md:py-32 overflow-hidden">
+  <section id="about" class="relative pt-10 pb-20 md:pt-16 md:pb-32 overflow-hidden">
     <canvas
       ref="codeRainCanvas"
       class="absolute inset-0 w-full h-full opacity-15 pointer-events-none"

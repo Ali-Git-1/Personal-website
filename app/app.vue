@@ -6,7 +6,7 @@
         isSwitching ? 'scale-[0.98] blur-[2px]' : 'scale-100 blur-0',
       ]"
     >
-      <header class="fixed inset-x-0 top-5 z-50 px-3 sm:px-6">
+      <header class="sticky inset-x-0 top-5 z-50 px-3 sm:px-6">
         <div
           class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-cyan-400/20 bg-slate-950/70 px-3 py-2 shadow-lg shadow-cyan-500/5 backdrop-blur-md"
         >
@@ -53,19 +53,25 @@
 
           <div class="flex items-center gap-2">
             <div
-              class="flex overflow-hidden rounded-xl border border-white/10 text-xs font-bold"
+              class="relative flex items-center rounded-full border border-cyan-400/20 bg-slate-950/80 p-1 shadow-[0_0_15px_rgba(6,182,212,0.08)]"
               dir="ltr"
             >
+              <span
+                class="pointer-events-none absolute inset-y-1 w-[calc(50%-4px)] rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                :class="lang === 'fa' ? 'left-1' : 'left-1/2'"
+              ></span>
+
               <button
                 v-for="l in ['fa', 'en']"
                 :key="l"
                 type="button"
-                :class="[
-                  'px-3 py-2 uppercase transition-colors',
+                class="relative z-10 w-10 rounded-full py-1.5 text-xs font-black uppercase transition-colors duration-300"
+                :class="
                   lang === l
-                    ? 'bg-cyan-400 text-slate-950'
-                    : 'text-slate-400 hover:text-white',
-                ]"
+                    ? 'text-slate-950'
+                    : 'text-slate-400 hover:text-cyan-300'
+                "
+                :disabled="isSwitching"
                 @click="switchLanguage(l)"
               >
                 {{ l }}
