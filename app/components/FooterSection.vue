@@ -4,6 +4,42 @@ const t = inject("t");
 
 const year = new Date().getFullYear();
 
+const contactSection = ref(null);
+let revealObserver = null;
+
+onMounted(() => {
+  const section = contactSection.value;
+  if (!section) return;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (reduceMotion) {
+    section.classList.add("is-visible");
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    { threshold: 0.1 },
+  );
+
+  revealObserver.observe(section);
+});
+
+onUnmounted(() => {
+  revealObserver?.disconnect();
+});
+
 const quickLinks = computed(() => [
   { href: "#about", label: t("footer.links.about") },
   { href: "#skills", label: t("footer.links.skills") },
@@ -41,7 +77,8 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
 <template>
   <footer
     id="contact"
-    class="bg-slate-950 border-t border-slate-900 pt-16 pb-8"
+    class="bg-slate-950 border-t border-slate-900 pt-16 pb-8 scroll-reveal"
+    ref="contactSection"
   >
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
