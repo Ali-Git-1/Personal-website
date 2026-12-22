@@ -2,7 +2,7 @@
 
 A personal portfolio website built to introduce my work, showcase my projects, highlight my technical skills, and provide access to my resume.
 
-🔗 **Live Website:** [View Portfolio](https://ali-git-1.github.io/Personal-website)
+🔗 **Live Website:** [View Portfolio](https://aliarabpour.ir)
 
 ---
 
@@ -94,4 +94,4 @@ Whenever changes are pushed to the `main` branch, the workflow generates the sta
 **Ali Arabpour**
 
 - GitHub: [@Ali-Git-1](https://github.com/Ali-Git-1)
-- Portfolio: [Personal Website](https://ali-git-1.github.io/Personal-website)
+- Portfolio: [Personal Website](https://aliarabpour.ir)
