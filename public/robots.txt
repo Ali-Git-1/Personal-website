@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ali-git-1.github.io/Personal-website/sitemap.xml
+Sitemap: https://aliarabpour.ir/sitemap.xml

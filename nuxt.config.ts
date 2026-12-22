@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   modules: ["@nuxtjs/tailwindcss"],
 
   app: {
-    baseURL: "/Personal-website/",
+    baseURL: "/",
     buildAssetsDir: "assets",
 
     head: {
@@ -35,7 +35,7 @@ export default defineNuxtConfig({
         {
           rel: "icon",
           type: "image/x-icon",
-          href: "/Personal-website/favicon.ico",
+          href: "/favicon.ico",
         },
       ],
     },

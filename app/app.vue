@@ -348,7 +348,7 @@ const pageDescription = computed(() => {
     : "Ali Arabpour, Full-Stack Web Developer specializing in modern web applications using Vue.js, React, TypeScript and Node.js.";
 });
 
-const siteOrigin = "https://ali-git-1.github.io";
+const siteOrigin = "https://aliarabpour.ir";
 const basePath = useRuntimeConfig().app.baseURL.replace(/\/$/, "");
 
 const canonicalUrl = computed(() => `${siteOrigin}${basePath}${route.path}`);
@@ -422,7 +422,7 @@ useHead({
         "@type": "Person",
         name: "علی عربپور",
         alternateName: ["Ali Arabpour", "علی عرب پور"],
-        url: "https://ali-git-1.github.io/Personal-website/",
+        url: "https://aliarabpour.ir/",
         jobTitle: "توسعه‌دهنده فول‌استک وب",
         description:
           "علی عربپور، توسعه‌دهنده فول‌استک وب و فعال در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن.",

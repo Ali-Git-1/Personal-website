@@ -655,7 +655,7 @@ export const projects: Project[] = [
       "/images/personal-web/pers7.png",
     ],
     github: "https://github.com/Ali-Git-1/Personal-website",
-    demo: "https://ali-git-1.github.io/Personal-website/",
+    demo: "https://aliarabpour.ir/",
   },
 
   {

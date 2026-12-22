@@ -112,7 +112,7 @@
       </div>
 
       <a
-        href="/Personal-website/resume-persian.pdf"
+        href="/resume-persian.pdf"
         download
         class="resume-btn mt-6 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 py-3 font-bold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/20 active:translate-y-0"
       >
@@ -122,7 +122,7 @@
         {{ t("profile.resumeFa") }}
       </a>
       <a
-        href="/Personal-website/resume-english.pdf"
+        href="/resume-english.pdf"
         download
         class="resume-btn mt-6 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-400 py-3 font-bold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/20 active:translate-y-0"
       >
