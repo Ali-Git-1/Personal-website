@@ -162,7 +162,7 @@ const route = useRoute();
 const router = useRouter();
 
 const lang = ref<Lang>(route.params.lang === "fa" ? "fa" : "en");
-const isLightTheme = ref(false);
+const isLightTheme = ref(true);
 
 const toggleTheme = async () => {
   if (isSwitching.value) return;
@@ -176,7 +176,6 @@ const toggleTheme = async () => {
   const theme = isLightTheme.value ? "light" : "dark";
 
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem("site-theme", theme);
 
   await new Promise((resolve) => setTimeout(resolve, 750));
 
@@ -528,10 +527,8 @@ let handleResize: (() => void) | null = null;
 let handleMouseMove: ((e: MouseEvent) => void) | null = null;
 
 onMounted(() => {
-  const savedTheme = localStorage.getItem("site-theme");
-
-  isLightTheme.value = savedTheme === "light";
-
+  isLightTheme.value = true;
+  document.documentElement.dataset.theme = "light";
   document.documentElement.dataset.theme = isLightTheme.value
     ? "light"
     : "dark";
