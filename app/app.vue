@@ -90,6 +90,43 @@
                 {{ l }}
               </button>
             </div>
+            <button
+              type="button"
+              @click="toggleTheme"
+              :aria-label="
+                isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'
+              "
+              class="flex h-9 w-9 items-center justify-center rounded-full border border-cyan-400/20 bg-slate-950/80 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.08)] transition-all duration-300 hover:scale-110 hover:border-cyan-400/50"
+            >
+              <svg
+                v-if="!isLightTheme"
+                class="h-5 w-5 transition-transform duration-500"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+              </svg>
+
+              <svg
+                v-else
+                class="h-5 w-5 transition-transform duration-500"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                />
+              </svg>
+            </button>
           </div>
         </div>
       </header>
@@ -118,6 +155,16 @@ const route = useRoute();
 const router = useRouter();
 
 const lang = ref<Lang>(route.params.lang === "fa" ? "fa" : "en");
+const isLightTheme = ref(false);
+
+const toggleTheme = () => {
+  isLightTheme.value = !isLightTheme.value;
+
+  const theme = isLightTheme.value ? "light" : "dark";
+
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("site-theme", theme);
+};
 const isSwitching = ref(false);
 
 watch(
@@ -442,6 +489,13 @@ let handleResize: (() => void) | null = null;
 let handleMouseMove: ((e: MouseEvent) => void) | null = null;
 
 onMounted(() => {
+  const savedTheme = localStorage.getItem("site-theme");
+
+  isLightTheme.value = savedTheme === "light";
+
+  document.documentElement.dataset.theme = isLightTheme.value
+    ? "light"
+    : "dark";
   const canvas = particleCanvas.value;
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
