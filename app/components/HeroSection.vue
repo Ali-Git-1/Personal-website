@@ -90,10 +90,12 @@
               </svg>
             </span>
             <span class="flex flex-col">
-              <span class="text-lg font-black text-white">{{
+              <span class="about-stat-value text-lg font-black text-white">{{
                 stat.value
               }}</span>
-              <span class="text-xs text-slate-400">{{ t(stat.labelKey) }}</span>
+              <span class="about-stat-label text-xs text-slate-400">{{
+                t(stat.labelKey)
+              }}</span>
             </span>
           </button>
         </div>
@@ -103,7 +105,7 @@
             :key="selectedIndex"
             class="about-stat-detail rounded-2xl border border-cyan-400/15 bg-slate-950/70 p-4 text-start backdrop-blur-sm"
           >
-            <p class="text-sm leading-7 text-slate-300">
+            <p class="about-stat-description text-sm leading-7 text-slate-300">
               {{ t(selectedStat.detailKey) }}
             </p>
 
@@ -789,6 +791,7 @@ html[data-theme="light"] #about .about-intro-title {
 html[data-theme="light"] #about .about-intro-description {
   color: #475569;
 }
+
 /* Light Theme - About Stats */
 html[data-theme="light"] #about .about-stats-grid {
   border-color: rgba(8, 145, 178, 0.2);
@@ -799,5 +802,104 @@ html[data-theme="light"] #about .about-stat-detail {
   background: rgba(255, 255, 255, 0.88);
   border-color: rgba(8, 145, 178, 0.2);
   box-shadow: 0 10px 30px rgba(8, 145, 178, 0.06);
+}
+
+/* Light Theme - About Stats Text */
+html[data-theme="light"] #about .about-stat-value {
+  color: #0f172a;
+}
+
+html[data-theme="light"] #about .about-stat-label {
+  color: #64748b;
+}
+
+html[data-theme="light"] #about .about-stat-description {
+  color: #334155;
+}
+
+/* Light Theme - About Stats Buttons */
+html[data-theme="light"] #about [role="tablist"] > button {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(8, 145, 178, 0.15);
+}
+
+html[data-theme="light"] #about [role="tablist"] > button:hover {
+  background: rgba(8, 145, 178, 0.07) !important;
+}
+
+html[data-theme="light"]
+  #about
+  [role="tablist"]
+  > button[class*="bg-cyan-500/15"] {
+  background: rgba(8, 145, 178, 0.15) !important;
+}
+
+html[data-theme="light"] #about [role="tablist"] > button .text-white {
+  color: #0f172a;
+}
+
+html[data-theme="light"] #about [role="tablist"] > button .text-slate-400 {
+  color: #64748b;
+}
+
+/* Light Theme - Stats Skill Tags */
+html[data-theme="light"] #about .about-stat-detail span.rounded-full {
+  background: rgba(8, 145, 178, 0.07);
+  border-color: rgba(8, 145, 178, 0.25);
+  color: #0e7490;
+}
+
+/* Light Theme - Progress Track */
+html[data-theme="light"] #about .about-stat-detail .bg-slate-800 {
+  background: #e2e8f0;
+}
+/* Light Theme - Stats Button Hover */
+html[data-theme="light"] #about [role="tablist"] > button:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 184, 166, 0.16),
+    rgba(16, 185, 129, 0.12)
+  ) !important;
+  box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.2);
+}
+
+html[data-theme="light"] #about [role="tablist"] > button:hover .text-white,
+html[data-theme="light"] #about [role="tablist"] > button:hover .text-cyan-200 {
+  color: #0f766e !important;
+}
+
+/* Light Theme - Stats Button Hover */
+html[data-theme="light"] #about [role="tablist"] > button:hover {
+  background: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.12);
+}
+
+/* Light Theme - Active Stats Button */
+html[data-theme="light"]
+  #about
+  [role="tablist"]
+  > button[class*="bg-cyan-500/15"] {
+  background: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+}
+
+/* Active Stats Text */
+html[data-theme="light"]
+  #about
+  [role="tablist"]
+  > button[class*="bg-cyan-500/15"]
+  .text-white {
+  color: #0f172a !important;
+}
+
+/* Active Stats Icon */
+html[data-theme="light"]
+  #about
+  [role="tablist"]
+  > button[class*="bg-cyan-500/15"]
+  > span {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #334155;
 }
 </style>

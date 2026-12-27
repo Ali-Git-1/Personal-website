@@ -182,20 +182,51 @@ const toggle = (i) => {
 }
 
 .faq-a {
-  padding: 0 1.25rem 1.25rem;
-  padding-inline-start: calc(1.25rem + 1.75rem + 0.75rem);
-  line-height: 1.9;
+  padding: 1rem 1.5rem 1.5rem;
+  line-height: 2;
   color: rgba(226, 232, 240, 0.85);
+  text-align: start;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .faq-item,
-  .faq-item::before,
-  .faq-num,
-  .faq-chevron,
-  .faq-panel,
-  .faq-panel-inner {
-    transition: none !important;
+@media (max-width: 640px) {
+  .faq-a {
+    padding: 1rem 1.25rem 1.25rem;
   }
+}
+
+/* Light Theme - FAQ */
+:global(html[data-theme="light"]) .faq .faq-item,
+:global(html[data-theme="light"]) .faq .faq-item.is-open,
+:global(html[data-theme="light"]) .faq .faq-item:hover {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
+}
+
+:global(html[data-theme="light"]) .faq .faq-title {
+  color: #0f172a !important;
+}
+
+:global(html[data-theme="light"]) .faq .faq-text {
+  color: #1e293b !important;
+}
+
+:global(html[data-theme="light"]) .faq .faq-a {
+  color: #475569 !important;
+}
+
+:global(html[data-theme="light"]) .faq .faq-num {
+  color: #475569 !important;
+  background: #f1f5f9 !important;
+}
+
+:global(html[data-theme="light"]) .faq .faq-item.is-open .faq-num {
+  color: #ffffff !important;
+  background: #334155 !important;
+}
+
+:global(html[data-theme="light"]) .faq .faq-chevron {
+  color: #64748b !important;
 }
 </style>

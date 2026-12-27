@@ -2,7 +2,9 @@
   <div>
     <div
       :class="[
-        'min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900 transition-all duration-500 ease-in-out',
+        isLightTheme
+          ? 'min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-cyan-200 selection:text-slate-900 transition-all duration-500 ease-in-out'
+          : 'min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900 transition-all duration-500 ease-in-out',
         isSwitching ? 'scale-[0.98] blur-[2px]' : 'scale-100 blur-0',
       ]"
     >
