@@ -210,6 +210,8 @@ const switchLanguage = async (nextLang: string) => {
   if (nextLang !== "fa" && nextLang !== "en") return;
   if (nextLang === lang.value || isSwitching.value) return;
 
+  const savedScrollY = window.scrollY;
+
   isSwitching.value = true;
 
   await new Promise((resolve) => setTimeout(resolve, 850));
@@ -217,10 +219,24 @@ const switchLanguage = async (nextLang: string) => {
   await router.push({
     path: route.fullPath.replace(/^\/(fa|en)(?=\/|$)/, `/${nextLang}`),
   });
+
   await nextTick();
 
   requestAnimationFrame(() => {
-    requestAnimationFrame(updatePill);
+    window.scrollTo({
+      top: savedScrollY,
+      left: 0,
+      behavior: "instant",
+    });
+
+    requestAnimationFrame(() => {
+      updatePill();
+      window.scrollTo({
+        top: savedScrollY,
+        left: 0,
+        behavior: "instant",
+      });
+    });
   });
 
   await new Promise((resolve) => setTimeout(resolve, 550));
@@ -229,6 +245,12 @@ const switchLanguage = async (nextLang: string) => {
 
   await new Promise((resolve) => setTimeout(resolve, 550));
   await nextTick();
+
+  window.scrollTo({
+    top: savedScrollY,
+    left: 0,
+    behavior: "instant",
+  });
 
   updatePill();
 };
