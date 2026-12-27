@@ -77,31 +77,41 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
 <template>
   <footer
     id="contact"
-    class="bg-slate-950 border-t border-slate-900 pt-16 pb-8 scroll-reveal"
     ref="contactSection"
+    class="scroll-reveal border-t border-slate-800 bg-slate-950 pt-16 pb-8 transition-colors duration-300 [html[data-theme='light']_&]:border-slate-200 [html[data-theme='light']_&]:bg-white"
   >
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+        <!-- Brand -->
         <div class="space-y-4">
           <div
-            class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent"
+            class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent [html[data-theme='light']_&]:from-blue-600 [html[data-theme='light']_&]:to-violet-600"
           >
             &lt;NinjaCoder /&gt;
           </div>
-          <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+
+          <p
+            class="text-slate-400 text-sm leading-relaxed max-w-xs [html[data-theme='light']_&]:text-slate-600"
+          >
             {{ t("footer.description") }}
           </p>
         </div>
 
+        <!-- Quick Links -->
         <div>
-          <h4 class="text-white font-bold mb-4">
+          <h4
+            class="text-white font-bold mb-4 [html[data-theme='light']_&]:text-slate-900"
+          >
             {{ t("footer.quickLinks") }}
           </h4>
-          <ul class="space-y-3 text-slate-500 text-sm">
+
+          <ul
+            class="space-y-3 text-slate-400 text-sm [html[data-theme='light']_&]:text-slate-600"
+          >
             <li v-for="link in quickLinks" :key="link.href">
               <a
                 :href="link.href"
-                class="hover:text-emerald-400 transition-colors flex items-center gap-2"
+                class="hover:text-emerald-400 transition-colors duration-300 flex items-center gap-2 [html[data-theme='light']_&]:hover:text-blue-600"
               >
                 <span aria-hidden="true">•</span>
                 {{ link.label }}
@@ -110,19 +120,28 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
           </ul>
         </div>
 
+        <!-- Contact -->
         <div>
-          <h4 class="text-white font-bold mb-4">
+          <h4
+            class="text-white font-bold mb-4 [html[data-theme='light']_&]:text-slate-900"
+          >
             {{ t("footer.contact") }}
           </h4>
-          <p class="text-slate-400 text-xs mb-4">09178975867</p>
+
+          <p
+            class="text-slate-400 text-xs mb-4 [html[data-theme='light']_&]:text-slate-600"
+          >
+            09178975867
+          </p>
 
           <div class="flex flex-wrap gap-3">
+            <!-- WhatsApp -->
             <a
               href="https://wa.me/989178975867"
               target="_blank"
               rel="noopener noreferrer"
               title="WhatsApp"
-              class="p-3 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-emerald-600 transition-all duration-300"
+              class="p-3 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-emerald-600 transition-all duration-300 [html[data-theme='light']_&]:bg-slate-100 [html[data-theme='light']_&]:text-slate-600 [html[data-theme='light']_&]:hover:bg-blue-600 [html[data-theme='light']_&]:hover:text-white"
             >
               <svg
                 class="w-5 h-5"
@@ -136,12 +155,13 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
               </svg>
             </a>
 
+            <!-- Telegram -->
             <a
               href="https://t.me/+989178975867"
               target="_blank"
               rel="noopener noreferrer"
               title="Telegram"
-              class="p-3 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-emerald-600 transition-all duration-300"
+              class="p-3 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-emerald-600 transition-all duration-300 [html[data-theme='light']_&]:bg-slate-100 [html[data-theme='light']_&]:text-slate-600 [html[data-theme='light']_&]:hover:bg-blue-600 [html[data-theme='light']_&]:hover:text-white"
             >
               <svg
                 class="w-5 h-5"
@@ -158,8 +178,13 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
         </div>
       </div>
 
-      <div class="border-t border-slate-900 pt-8 text-center">
-        <p class="text-slate-600 text-sm">
+      <!-- Copyright -->
+      <div
+        class="border-t border-slate-800 pt-8 text-center [html[data-theme='light']_&]:border-slate-200"
+      >
+        <p
+          class="text-slate-500 text-sm [html[data-theme='light']_&]:text-slate-500"
+        >
           © {{ year }} - {{ t("footer.rights") }} {{ t("footer.builtWith") }}
         </p>
       </div>
