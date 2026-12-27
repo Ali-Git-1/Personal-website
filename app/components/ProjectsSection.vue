@@ -790,4 +790,13 @@ onUnmounted(() => {
   border-color: #c4b5fd !important;
   color: #6d28d9 !important;
 }
+:global(html:has(.projects-modal)::-webkit-scrollbar),
+:global(body:has(.projects-modal)::-webkit-scrollbar) {
+  display: none !important;
+}
+
+:global(html:has(.projects-modal)),
+:global(body:has(.projects-modal)) {
+  scrollbar-width: none !important;
+}
 </style>
