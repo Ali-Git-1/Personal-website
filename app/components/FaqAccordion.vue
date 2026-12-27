@@ -195,38 +195,85 @@ const toggle = (i) => {
 }
 
 /* Light Theme - FAQ */
-:global(html[data-theme="light"]) .faq .faq-item,
-:global(html[data-theme="light"]) .faq .faq-item.is-open,
-:global(html[data-theme="light"]) .faq .faq-item:hover {
+:global(html[data-theme="light"]) .faq-title {
+  color: #0f172a !important;
+}
+
+:global(html[data-theme="light"]) .faq-item {
+  background: #ffffff !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+:global(html[data-theme="light"]) .faq-item:hover {
+  background: #f8fafc !important;
+  border-color: rgba(8, 145, 178, 0.3) !important;
+}
+
+:global(html[data-theme="light"]) .faq-item.is-open {
+  background: #f8fafc !important;
+  border-color: rgba(8, 145, 178, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+:global(html[data-theme="light"]) .faq-q {
+  color: #0f172a !important;
+}
+
+:global(html[data-theme="light"]) .faq-text {
+  color: #1e293b !important;
+}
+
+:global(html[data-theme="light"]) .faq-num {
+  color: #0e7490 !important;
+  background: rgba(8, 145, 178, 0.1) !important;
+}
+
+:global(html[data-theme="light"]) .faq-item.is-open .faq-num {
+  color: #ffffff !important;
+  background: #0891b2 !important;
+}
+
+:global(html[data-theme="light"]) .faq-chevron {
+  color: #0891b2 !important;
+}
+
+:global(html[data-theme="light"]) .faq-a {
+  color: #475569 !important;
+}
+/* Light Theme - About Section */
+html[data-theme="light"] #about {
+  background-color: #f8fafc !important;
+}
+
+/* Light Theme - FAQ */
+html[data-theme="light"] #about .faq {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #about .faq .faq-item,
+html[data-theme="light"] #about .faq .faq-item.is-open,
+html[data-theme="light"] #about .faq .faq-item:hover {
+  background: #ffffff !important;
   background-color: #ffffff !important;
-  background-image: none !important;
   border-color: #e2e8f0 !important;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
 }
 
-:global(html[data-theme="light"]) .faq .faq-title {
-  color: #0f172a !important;
-}
-
-:global(html[data-theme="light"]) .faq .faq-text {
+html[data-theme="light"] #about .faq .faq-text {
   color: #1e293b !important;
 }
 
-:global(html[data-theme="light"]) .faq .faq-a {
+html[data-theme="light"] #about .faq .faq-a {
   color: #475569 !important;
 }
 
-:global(html[data-theme="light"]) .faq .faq-num {
+html[data-theme="light"] #about .faq .faq-num {
   color: #475569 !important;
   background: #f1f5f9 !important;
 }
 
-:global(html[data-theme="light"]) .faq .faq-item.is-open .faq-num {
-  color: #ffffff !important;
-  background: #334155 !important;
-}
-
-:global(html[data-theme="light"]) .faq .faq-chevron {
+html[data-theme="light"] #about .faq .faq-chevron {
   color: #64748b !important;
 }
 </style>
