@@ -627,9 +627,14 @@ onUnmounted(() => {
 :global(html[data-theme="light"] #projects article button:hover) {
   background: #6d28d9 !important;
 }
-/* Light Theme - Project Details Modal */
+/* Project Details Background - Light Theme */
 :global(html[data-theme="light"] .projects-modal) {
-  background: rgba(15, 23, 42, 0.45) !important;
+  background: #ffffff !important;
+}
+
+/* Project Details Background - Dark Theme */
+:global(html[data-theme="dark"] .projects-modal) {
+  background: #000000 !important;
 }
 
 :global(html[data-theme="light"] .projects-modal-dialog) {
