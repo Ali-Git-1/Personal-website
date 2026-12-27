@@ -647,4 +647,97 @@ html[dir="ltr"] {
 .animate-blob {
   animation: blob-move 10s ease-in-out infinite;
 }
+
+/* Light Theme - Header */
+html[data-theme="light"] header > div {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.07) !important;
+}
+
+html[data-theme="light"] header > div:hover {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+/* Logo */
+html[data-theme="light"] header a.group span {
+  background-image: linear-gradient(
+    to right,
+    #6366f1,
+    #8b5cf6,
+    #0e7490
+  ) !important;
+}
+
+html[data-theme="light"] header a.group:hover span {
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.25));
+}
+
+/* Navigation Indicator */
+html[data-theme="light"] header nav > span:first-child {
+  background: linear-gradient(
+    to right,
+    rgba(139, 92, 246, 0.09),
+    rgba(99, 102, 241, 0.08)
+  ) !important;
+  border-color: rgba(139, 92, 246, 0.2) !important;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.08) !important;
+}
+
+/* Navigation Links */
+html[data-theme="light"] header nav a {
+  color: #64748b !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] header nav a:hover {
+  background: rgba(139, 92, 246, 0.07) !important;
+  color: #6d28d9 !important;
+}
+
+html[data-theme="light"] header nav a[class*="bg-emerald-400/15"],
+html[data-theme="light"] header nav a[class*="bg-cyan-400/15"] {
+  background: rgba(139, 92, 246, 0.11) !important;
+  color: #6d28d9 !important;
+  border-color: rgba(139, 92, 246, 0.2) !important;
+  box-shadow: none !important;
+}
+
+/* Language Switcher */
+html[data-theme="light"] header div[dir="ltr"].rounded-full {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] header div[dir="ltr"].rounded-full > span {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1) !important;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.2) !important;
+}
+
+html[data-theme="light"]
+  header
+  div[dir="ltr"].rounded-full
+  button:not(.text-slate-950) {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] header div[dir="ltr"].rounded-full button:hover {
+  color: #6d28d9 !important;
+}
+
+/* Theme Toggle */
+html[data-theme="light"] header button[aria-label="Switch to dark theme"] {
+  background: #ffffff !important;
+  color: #7c3aed !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="light"]
+  header
+  button[aria-label="Switch to dark theme"]:hover {
+  background: #f5f3ff !important;
+  border-color: #c4b5fd !important;
+}
 </style>
