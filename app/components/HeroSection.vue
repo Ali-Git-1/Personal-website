@@ -427,7 +427,7 @@ function startBubbles(canvas) {
       drift: (Math.random() - 0.5) * 25,
       phase: Math.random() * Math.PI * 2,
       phaseSpeed: 0.5 + Math.random(),
-      hue: 160 + Math.random() * 100,
+      hue: 265 + Math.random() * 45,
     };
   };
 
@@ -454,24 +454,24 @@ function startBubbles(canvas) {
       r,
     );
 
-    gradient.addColorStop(0, "rgba(255,255,255,0.65)");
-    gradient.addColorStop(0.35, `hsla(${bubble.hue},100%,85%,0.18)`);
-    gradient.addColorStop(0.75, `hsla(${bubble.hue + 35},90%,65%,0.08)`);
-    gradient.addColorStop(1, "rgba(255,255,255,0.02)");
+    gradient.addColorStop(0, "rgba(167,139,250,0.55)");
+    gradient.addColorStop(0.35, `hsla(${bubble.hue},90%,70%,0.32)`);
+    gradient.addColorStop(0.75, `hsla(${bubble.hue + 10},85%,55%,0.20)`);
+    gradient.addColorStop(1, "rgba(124,58,237,0.08)");
 
     ctx.beginPath();
     ctx.arc(bubble.x, bubble.y, r, 0, Math.PI * 2);
     ctx.fillStyle = gradient;
     ctx.fill();
 
-    ctx.strokeStyle = `hsla(${bubble.hue},100%,75%,0.75)`;
+    ctx.strokeStyle = `hsla(${bubble.hue},95%,58%,0.8)`;
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
     // انعکاس نور روی حباب
     ctx.beginPath();
     ctx.arc(bubble.x - r * 0.3, bubble.y - r * 0.3, r * 0.16, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255,255,255,0.8)";
+    ctx.fillStyle = "rgba(196,181,253,0.75)";
     ctx.fill();
 
     ctx.restore();
