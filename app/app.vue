@@ -100,34 +100,39 @@
               "
               class="flex h-9 w-9 items-center justify-center rounded-full border border-cyan-400/20 bg-slate-950/80 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.08)] transition-all duration-300 hover:scale-110 hover:border-cyan-400/50"
             >
-              <svg
-                v-if="!isLightTheme"
-                class="h-5 w-5 transition-transform duration-500"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-              </svg>
+              <Transition name="theme-icon" mode="out-in">
+                <svg
+                  v-if="!isLightTheme"
+                  :disabled="isSwitching"
+                  key="moon"
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+                </svg>
 
-              <svg
-                v-else
-                class="h-5 w-5 transition-transform duration-500"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path
-                  d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
-                />
-              </svg>
+                <svg
+                  v-else
+                  key="sun"
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                  />
+                </svg>
+              </Transition>
             </button>
           </div>
         </div>
@@ -159,13 +164,23 @@ const router = useRouter();
 const lang = ref<Lang>(route.params.lang === "fa" ? "fa" : "en");
 const isLightTheme = ref(false);
 
-const toggleTheme = () => {
+const toggleTheme = async () => {
+  if (isSwitching.value) return;
+
+  isSwitching.value = true;
+
+  await new Promise((resolve) => setTimeout(resolve, 800));
+
   isLightTheme.value = !isLightTheme.value;
 
   const theme = isLightTheme.value ? "light" : "dark";
 
   document.documentElement.dataset.theme = theme;
   localStorage.setItem("site-theme", theme);
+
+  await new Promise((resolve) => setTimeout(resolve, 750));
+
+  isSwitching.value = false;
 };
 const isSwitching = ref(false);
 
@@ -739,5 +754,20 @@ html[data-theme="light"]
   button[aria-label="Switch to dark theme"]:hover {
   background: #f5f3ff !important;
   border-color: #c4b5fd !important;
+}
+/* Theme Icon Animation */
+.theme-icon-enter-active,
+.theme-icon-leave-active {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-icon-enter-from {
+  opacity: 0;
+  transform: rotate(-120deg) scale(0.3);
+}
+
+.theme-icon-leave-to {
+  opacity: 0;
+  transform: rotate(120deg) scale(0.3);
 }
 </style>
