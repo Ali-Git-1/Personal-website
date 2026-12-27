@@ -299,4 +299,79 @@ onUnmounted(() => {
     transition: none;
   }
 }
+/* Light Theme - Skills Section */
+html[data-theme="light"] #skills {
+  background: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+/* Decorative Code Symbols */
+html[data-theme="light"] #skills > div > div[class*="text-emerald-400"],
+html[data-theme="light"] #skills > div > div[class*="text-cyan-400"] {
+  color: rgba(139, 92, 246, 0.12) !important;
+}
+
+html[data-theme="light"] #skills > div > div[class*="text-slate-800"] {
+  color: rgba(99, 102, 241, 0.07) !important;
+}
+
+/* Section Title */
+html[data-theme="light"] #skills h2 {
+  color: #0f172a !important;
+}
+
+/* Section Subtitle */
+html[data-theme="light"] #skills h2 + p {
+  color: #64748b !important;
+}
+/* Light Theme - Skills Category Buttons */
+
+/* Default */
+html[data-theme="light"] #skills [role="tablist"] > button {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* Hover */
+html[data-theme="light"] #skills [role="tablist"] > button:hover {
+  background: #f5f3ff !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+  color: #7c3aed !important;
+}
+
+/* Active */
+html[data-theme="light"]
+  #skills
+  [role="tablist"]
+  > button[aria-selected="true"] {
+  background: #ede9fe !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  color: #6d28d9 !important;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.08);
+}
+/* Light Theme - Skill Cards */
+html[data-theme="light"] #skills .grid > div {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Skill Card Hover */
+html[data-theme="light"] #skills .grid > div:hover {
+  background: #faf9ff !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.08);
+}
+
+/* Skill Icons */
+html[data-theme="light"] #skills .grid > div > div {
+  color: #7c3aed !important;
+}
+
+/* Skill Names */
+html[data-theme="light"] #skills .grid > div p {
+  color: #334155 !important;
+}
 </style>
