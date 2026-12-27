@@ -309,7 +309,7 @@ const open = (p: Project): void => {
 };
 
 const close = (): void => {
-  router.push(`/${lang.value}/`);
+  router.back();
 };
 
 watch(
