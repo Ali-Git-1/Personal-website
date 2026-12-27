@@ -902,4 +902,79 @@ html[data-theme="light"]
   border-color: rgba(148, 163, 184, 0.25);
   color: #334155;
 }
+/* Light Theme - About Intro Purple */
+html[data-theme="light"] #about .about-intro-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(139, 92, 246, 0.22) !important;
+  box-shadow: 0 12px 35px rgba(124, 58, 237, 0.07) !important;
+}
+
+/* Intro Title Gradient */
+html[data-theme="light"] #about .about-intro-title span {
+  background-image: linear-gradient(to right, #8b5cf6, #6366f1) !important;
+}
+
+/* Intro Description */
+html[data-theme="light"] #about .about-intro-description {
+  color: #475569 !important;
+}
+/* Light Theme - About Stats Purple */
+html[data-theme="light"] #about .about-stats-grid {
+  background: rgba(139, 92, 246, 0.12) !important;
+  border-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+html[data-theme="light"] #about [role="tablist"] > button {
+  background: #ffffff !important;
+}
+
+html[data-theme="light"] #about [role="tablist"] > button:hover {
+  background: #f5f3ff !important;
+}
+
+html[data-theme="light"]
+  #about
+  [role="tablist"]
+  > button[aria-selected="true"] {
+  background: #ede9fe !important;
+}
+
+html[data-theme="light"] #about [role="tablist"] > button > span:first-child {
+  border-color: rgba(139, 92, 246, 0.25) !important;
+  background: #f5f3ff !important;
+  color: #7c3aed !important;
+}
+
+html[data-theme="light"] #about .about-stat-value {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #about .about-stat-label {
+  color: #64748b !important;
+}
+/* Light Theme - About Bottom Buttons */
+
+/* Projects Button */
+html[data-theme="light"] #about a[href="#projects"] {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2) !important;
+}
+
+html[data-theme="light"] #about a[href="#projects"]:hover {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3) !important;
+}
+
+/* Contact Button */
+html[data-theme="light"] #about a[href="#contact"] {
+  color: #7c3aed !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html[data-theme="light"] #about a[href="#contact"]:hover {
+  background: rgba(139, 92, 246, 0.08) !important;
+  color: #6d28d9 !important;
+  border-color: rgba(139, 92, 246, 0.5) !important;
+}
 </style>
