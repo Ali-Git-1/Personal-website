@@ -5,7 +5,7 @@
   >
     <canvas
       ref="codeRainCanvas"
-      class="absolute inset-0 w-full h-full opacity-15 pointer-events-none"
+      class="absolute inset-0 w-full h-full opacity-30 pointer-events-none"
       aria-hidden="true"
     ></canvas>
 
@@ -194,6 +194,8 @@ const codeRainCanvas = ref(null);
 let stopCodeRain = null;
 let revealObserver = null;
 
+let themeObserver = null;
+let stopAmbientEffect = null;
 const selectedIndex = ref(0);
 
 const stats = computed(() => [
@@ -387,6 +389,142 @@ function startCodeRain(canvas) {
   };
 }
 
+function startBubbles(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let frameId = 0;
+  let lastTime = 0;
+  let bubbles = [];
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = canvas.offsetWidth;
+    height = canvas.offsetHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const createBubble = () => {
+    const radius = 5 + Math.random() * 22;
+
+    return {
+      x: Math.random() * width,
+      y: height + radius,
+      radius,
+      size: 0.05,
+      opacity: 0,
+      speed: 25 + Math.random() * 45,
+      drift: (Math.random() - 0.5) * 25,
+      phase: Math.random() * Math.PI * 2,
+      phaseSpeed: 0.5 + Math.random(),
+      hue: 160 + Math.random() * 100,
+    };
+  };
+
+  const spawnBubble = () => {
+    if (bubbles.length < 35) {
+      bubbles.push(createBubble());
+    }
+  };
+
+  const drawBubble = (bubble) => {
+    const r = bubble.radius * bubble.size;
+
+    if (r <= 0) return;
+
+    ctx.save();
+    ctx.globalAlpha = bubble.opacity;
+
+    const gradient = ctx.createRadialGradient(
+      bubble.x - r * 0.35,
+      bubble.y - r * 0.4,
+      0,
+      bubble.x,
+      bubble.y,
+      r,
+    );
+
+    gradient.addColorStop(0, "rgba(255,255,255,0.65)");
+    gradient.addColorStop(0.35, `hsla(${bubble.hue},100%,85%,0.18)`);
+    gradient.addColorStop(0.75, `hsla(${bubble.hue + 35},90%,65%,0.08)`);
+    gradient.addColorStop(1, "rgba(255,255,255,0.02)");
+
+    ctx.beginPath();
+    ctx.arc(bubble.x, bubble.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    ctx.strokeStyle = `hsla(${bubble.hue},100%,75%,0.75)`;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // انعکاس نور روی حباب
+    ctx.beginPath();
+    ctx.arc(bubble.x - r * 0.3, bubble.y - r * 0.3, r * 0.16, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.8)";
+    ctx.fill();
+
+    ctx.restore();
+  };
+
+  const draw = (time) => {
+    frameId = requestAnimationFrame(draw);
+
+    const dt = Math.min((time - lastTime) / 1000, 0.05);
+    lastTime = time;
+
+    ctx.clearRect(0, 0, width, height);
+
+    if (Math.random() < 0.08) spawnBubble();
+
+    bubbles.forEach((bubble) => {
+      bubble.phase += bubble.phaseSpeed * dt;
+      bubble.y -= bubble.speed * dt;
+      bubble.x += (bubble.drift + Math.sin(bubble.phase) * 12) * dt;
+
+      // ساخته شدن تدریجی حباب
+      bubble.size = Math.min(1, bubble.size + dt * 1.5);
+      bubble.opacity = Math.min(0.65, bubble.opacity + dt * 0.8);
+
+      // محو شدن نزدیک بالای صفحه
+      if (bubble.y < height * 0.25) {
+        bubble.opacity = Math.max(0, bubble.opacity - dt * 0.18);
+      }
+
+      drawBubble(bubble);
+    });
+
+    bubbles = bubbles.filter(
+      (bubble) => bubble.y > -bubble.radius * 2 && bubble.opacity > 0.01,
+    );
+  };
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  for (let i = 0; i < 12; i++) {
+    const bubble = createBubble();
+    bubble.y = Math.random() * height;
+    bubble.size = 0.5 + Math.random() * 0.5;
+    bubble.opacity = 0.3 + Math.random() * 0.3;
+    bubbles.push(bubble);
+  }
+
+  frameId = requestAnimationFrame(draw);
+
+  return () => {
+    cancelAnimationFrame(frameId);
+    window.removeEventListener("resize", resize);
+  };
+}
+
 const onImageError = () => {
   imageError.value = true;
 };
@@ -395,9 +533,27 @@ onMounted(() => {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  if (codeRainCanvas.value && !reduceMotion) {
-    stopCodeRain = startCodeRain(codeRainCanvas.value);
-  }
+  const syncAmbientEffect = () => {
+    stopAmbientEffect?.();
+    stopAmbientEffect = null;
+
+    if (reduceMotion || !codeRainCanvas.value) return;
+
+    const isLight = document.documentElement.dataset.theme === "light";
+
+    stopAmbientEffect = isLight
+      ? startBubbles(codeRainCanvas.value)
+      : startCodeRain(codeRainCanvas.value);
+  };
+
+  syncAmbientEffect();
+
+  themeObserver = new MutationObserver(syncAmbientEffect);
+
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
 
   const section = document.querySelector(".scroll-reveal");
 
@@ -424,6 +580,8 @@ onMounted(() => {
 onUnmounted(() => {
   stopCodeRain?.();
   revealObserver?.disconnect();
+  themeObserver?.disconnect();
+  stopAmbientEffect?.();
 });
 </script>
 
