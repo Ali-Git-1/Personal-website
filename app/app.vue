@@ -770,4 +770,72 @@ html[data-theme="light"]
   opacity: 0;
   transform: rotate(120deg) scale(0.3);
 }
+/* Responsive Header - All Mobile Devices */
+@media (max-width: 640px) {
+  header.sticky {
+    width: 96% !important;
+    top: 8px !important;
+  }
+
+  header > div {
+    min-height: 58px !important;
+    padding: 8px clamp(6px, 2vw, 12px) !important;
+    gap: clamp(4px, 1.5vw, 10px) !important;
+    flex-wrap: nowrap !important;
+  }
+
+  /* Logo */
+  header a.group {
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+  }
+
+  header a.group span {
+    font-size: clamp(13px, 4vw, 19px) !important;
+  }
+
+  /* Navigation */
+  header nav {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  header nav a {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 7px clamp(3px, 1vw, 8px) !important;
+  }
+
+  header nav a svg {
+    width: clamp(12px, 3.5vw, 15px) !important;
+    height: clamp(12px, 3.5vw, 15px) !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Language and Theme Controls */
+  header > div > div:last-child {
+    flex-shrink: 0 !important;
+    gap: 4px !important;
+  }
+
+  header div[dir="ltr"].rounded-full button {
+    width: clamp(23px, 7vw, 30px) !important;
+    font-size: clamp(9px, 2.8vw, 11px) !important;
+  }
+
+  header button[aria-label="Switch to dark theme"],
+  header button[aria-label="Switch to light theme"] {
+    width: clamp(29px, 8vw, 34px) !important;
+    height: clamp(29px, 8vw, 34px) !important;
+    flex-shrink: 0 !important;
+  }
+
+  header button[aria-label="Switch to dark theme"] svg,
+  header button[aria-label="Switch to light theme"] svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+}
 </style>
