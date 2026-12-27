@@ -51,7 +51,7 @@
         class="order-4 flex flex-col gap-4 lg:order-none lg:col-start-2 lg:row-start-3"
       >
         <div
-          class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cyan-400/20 bg-cyan-400/15 lg:grid-cols-5"
+          class="about-stats-grid grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cyan-400/20 bg-cyan-400/15 lg:grid-cols-5"
           role="tablist"
         >
           <button
@@ -101,7 +101,7 @@
         <Transition name="stat-fade" mode="out-in">
           <div
             :key="selectedIndex"
-            class="rounded-2xl border border-cyan-400/15 bg-slate-950/70 p-4 text-start backdrop-blur-sm"
+            class="about-stat-detail rounded-2xl border border-cyan-400/15 bg-slate-950/70 p-4 text-start backdrop-blur-sm"
           >
             <p class="text-sm leading-7 text-slate-300">
               {{ t(selectedStat.detailKey) }}
@@ -788,5 +788,16 @@ html[data-theme="light"] #about .about-intro-title {
 
 html[data-theme="light"] #about .about-intro-description {
   color: #475569;
+}
+/* Light Theme - About Stats */
+html[data-theme="light"] #about .about-stats-grid {
+  border-color: rgba(8, 145, 178, 0.2);
+  background: rgba(8, 145, 178, 0.12);
+}
+
+html[data-theme="light"] #about .about-stat-detail {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(8, 145, 178, 0.2);
+  box-shadow: 0 10px 30px rgba(8, 145, 178, 0.06);
 }
 </style>
