@@ -106,13 +106,13 @@
     <Teleport to="body">
       <div
         v-if="active"
-        class="fixed inset-0 z-[60] overflow-y-auto bg-slate-950/90 backdrop-blur-sm"
+        class="projects-modal fixed inset-0 z-[60] overflow-y-auto bg-slate-950/90 backdrop-blur-sm"
         @click.self="close"
       >
         <div
           role="dialog"
           aria-modal="true"
-          class="mx-auto my-10 max-w-4xl rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8"
+          class="projects-modal-dialog mx-auto my-10 max-w-4xl rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8"
         >
           <div class="mb-6 flex items-start justify-between gap-4">
             <div class="text-start">
@@ -626,5 +626,168 @@ onUnmounted(() => {
 /* Button Hover */
 :global(html[data-theme="light"] #projects article button:hover) {
   background: #6d28d9 !important;
+}
+/* Light Theme - Project Details Modal */
+:global(html[data-theme="light"] .projects-modal) {
+  background: rgba(15, 23, 42, 0.45) !important;
+}
+
+:global(html[data-theme="light"] .projects-modal-dialog) {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+:global(html[data-theme="light"] .projects-modal-dialog h2),
+:global(html[data-theme="light"] .projects-modal-dialog h4) {
+  color: #0f172a !important;
+}
+
+:global(html[data-theme="light"] .projects-modal-dialog p),
+:global(html[data-theme="light"] .projects-modal-dialog li) {
+  color: #475569 !important;
+}
+/* Light Theme - Project Gallery */
+:global(html[data-theme="light"] .projects-modal-dialog .aspect-video) {
+  background: #f1f5f9 !important;
+}
+
+:global(html[data-theme="light"] .projects-modal-dialog .aspect-video) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Gallery Navigation */
+:global(html[data-theme="light"] .projects-modal-dialog .aspect-video button) {
+  background: rgba(30, 41, 59, 0.8) !important;
+  color: #ffffff !important;
+}
+
+/* Gallery Thumbnails */
+:global(html[data-theme="light"] .projects-modal-dialog .h-14.w-24) {
+  background: #f1f5f9 !important;
+}
+
+:global(
+  html[data-theme="light"] .projects-modal-dialog .h-14.w-24.border-emerald-400
+) {
+  border-color: #8b5cf6 !important;
+}
+/* Light Theme - Project FAQ */
+:global(
+  html[data-theme="light"]
+    .projects-modal-dialog
+    .overflow-hidden.rounded-2xl.border
+) {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* FAQ Questions */
+:global(
+  html[data-theme="light"]
+    .projects-modal-dialog
+    .overflow-hidden.rounded-2xl.border
+    button
+    span:first-child
+) {
+  color: #1e293b !important;
+}
+
+/* FAQ Plus Icon */
+:global(
+  html[data-theme="light"]
+    .projects-modal-dialog
+    .overflow-hidden.rounded-2xl.border
+    button
+    span:last-child
+) {
+  color: #8b5cf6 !important;
+}
+
+/* FAQ Answers */
+:global(
+  html[data-theme="light"]
+    .projects-modal-dialog
+    .overflow-hidden.rounded-2xl.border
+    .pb-5
+) {
+  color: #64748b !important;
+}
+/* Light Theme - Project Detail Sections */
+:global(html[data-theme="light"] .projects-modal-dialog .grid > div) {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Section Headings */
+:global(html[data-theme="light"] .projects-modal-dialog .grid > div h4) {
+  color: #6d28d9 !important;
+}
+
+/* Section Paragraphs */
+:global(html[data-theme="light"] .projects-modal-dialog .grid > div p) {
+  color: #475569 !important;
+}
+
+/* Feature List */
+:global(html[data-theme="light"] .projects-modal-dialog .grid > div li) {
+  color: #475569 !important;
+}
+
+/* Feature Bullets */
+:global(
+  html[data-theme="light"]
+    .projects-modal-dialog
+    .grid
+    > div
+    li
+    span:first-child
+) {
+  background: #8b5cf6 !important;
+}
+/* Light Theme - Modal Close Button */
+:global(
+  html[data-theme="light"] .projects-modal-dialog > div:first-child > button
+) {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+:global(
+  html[data-theme="light"]
+    .projects-modal-dialog
+    > div:first-child
+    > button:hover
+) {
+  background: #ede9fe !important;
+  color: #7c3aed !important;
+}
+
+/* Demo Button */
+:global(html[data-theme="light"] .projects-modal-dialog a.bg-emerald-500) {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+:global(
+  html[data-theme="light"] .projects-modal-dialog a.bg-emerald-500:hover
+) {
+  background: #6d28d9 !important;
+}
+
+/* GitHub Button */
+:global(html[data-theme="light"] .projects-modal-dialog a.border-slate-800) {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+:global(
+  html[data-theme="light"] .projects-modal-dialog a.border-slate-800:hover
+) {
+  background: #ede9fe !important;
+  border-color: #c4b5fd !important;
+  color: #6d28d9 !important;
 }
 </style>
