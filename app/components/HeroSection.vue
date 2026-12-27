@@ -22,10 +22,10 @@
       />
 
       <div
-        class="relative rounded-2xl border border-emerald-500/20 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-8 shadow-xl shadow-emerald-500/5 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-2 dark:bg-slate-900/60 dark:text-white [html[data-theme='light']_&]:border-emerald-600/20 [html[data-theme='light']_&]:bg-white/80 [html[data-theme='light']_&]:shadow-emerald-900/10"
+        class="about-intro-card relative rounded-2xl border border-emerald-500/20 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-8 shadow-xl shadow-emerald-500/5 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-2"
       >
         <h1
-          class="text-base min-[360px]:text-lg sm:text-4xl lg:text-4xl font-black text-white whitespace-nowrap sm:whitespace-normal"
+          class="about-intro-title text-base min-[360px]:text-lg sm:text-4xl lg:text-4xl font-black text-white whitespace-nowrap sm:whitespace-normal"
         >
           {{ t("about.intro.greeting") }}
           <br />
@@ -40,7 +40,9 @@
           </span>
         </h1>
 
-        <p class="mt-6 mx-auto text-base text-slate-400 leading-loose max-w-xl">
+        <p
+          class="about-intro-description mt-6 mx-auto text-base text-slate-400 leading-loose max-w-xl"
+        >
           {{ t("about.intro.paragraph") }}
         </p>
       </div>
@@ -772,5 +774,19 @@ onUnmounted(() => {
     filter: none;
     transition: none;
   }
+}
+/* Light Theme - About Intro */
+html[data-theme="light"] #about .about-intro-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(16, 185, 129, 0.22);
+  box-shadow: 0 12px 35px rgba(5, 150, 105, 0.08);
+}
+
+html[data-theme="light"] #about .about-intro-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] #about .about-intro-description {
+  color: #475569;
 }
 </style>
