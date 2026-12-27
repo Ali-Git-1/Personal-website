@@ -22,7 +22,7 @@
       />
 
       <div
-        class="relative rounded-2xl border border-emerald-500/20 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-8 shadow-xl shadow-emerald-500/5 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-2"
+        class="relative rounded-2xl border border-emerald-500/20 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-8 shadow-xl shadow-emerald-500/5 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-2 dark:bg-slate-900/60 dark:text-white [html[data-theme='light']_&]:border-emerald-600/20 [html[data-theme='light']_&]:bg-white/80 [html[data-theme='light']_&]:shadow-emerald-900/10"
       >
         <h1
           class="text-base min-[360px]:text-lg sm:text-4xl lg:text-4xl font-black text-white whitespace-nowrap sm:whitespace-normal"
@@ -191,7 +191,6 @@ const t = inject("t");
 const lang = inject("lang");
 
 const codeRainCanvas = ref(null);
-let stopCodeRain = null;
 let revealObserver = null;
 
 let themeObserver = null;
@@ -578,7 +577,6 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  stopCodeRain?.();
   revealObserver?.disconnect();
   themeObserver?.disconnect();
   stopAmbientEffect?.();
