@@ -1,17 +1,25 @@
 <template>
   <aside class="z-20 self-start lg:sticky lg:top-6">
     <div
-      class="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-slate-900/60 p-6 text-center shadow-xl shadow-emerald-500/5 backdrop-blur-sm"
+      class="profile-card relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-slate-900/60 p-6 text-center shadow-xl shadow-emerald-500/5 backdrop-blur-sm"
     >
       <div class="mb-6 flex flex-col items-center">
         <div
-          class="animate-float-slow rounded-2xl bg-white/5 p-1.5 shadow-2xl shadow-emerald-500/20 ring-1 ring-white/10"
+          class="profile-photo-frame animate-float-slow rounded-2xl bg-white/5 p-1.5 shadow-2xl shadow-emerald-500/20 ring-1 ring-white/10"
         >
           <img
             v-if="!imageError"
             src="/me.jpg"
             :alt="t('profile.imageAlt')"
-            class="h-32 w-32 rounded-xl object-cover object-top sm:h-40 sm:w-40"
+            class="profile-photo-dark h-32 w-32 rounded-xl object-cover object-top sm:h-40 sm:w-40"
+            @error="onImageError"
+          />
+
+          <img
+            v-if="!imageError"
+            src="/me-light.jpg"
+            :alt="t('profile.imageAlt')"
+            class="profile-photo-light h-32 w-32 rounded-xl object-cover object-top sm:h-40 sm:w-40"
             @error="onImageError"
           />
         </div>
@@ -214,5 +222,77 @@ const contacts = [
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+/* Light Theme - Profile Card */
+:global(html[data-theme="light"] .profile-card) {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07) !important;
+  color: #0f172a;
+}
+/* Light Theme - Profile Text */
+:global(html[data-theme="light"] .profile-card .text-white) {
+  color: #0f172a !important;
+}
+
+:global(html[data-theme="light"] .profile-card .text-slate-300) {
+  color: #334155 !important;
+}
+
+:global(html[data-theme="light"] .profile-card .text-slate-400) {
+  color: #64748b !important;
+}
+
+:global(html[data-theme="light"] .profile-card .text-emerald-300) {
+  color: #7c3aed !important;
+}
+/* Light Theme - Availability Status */
+:global(html[data-theme="light"] .profile-card > div:first-child > span) {
+  color: #ffffff !important;
+}
+
+/* Light Theme - Resume Buttons */
+:global(html[data-theme="light"] .profile-card .resume-btn) {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.18);
+}
+
+:global(html[data-theme="light"] .profile-card .resume-btn:hover) {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.25);
+}
+/* Light Theme - Status Indicator */
+:global(html[data-theme="light"] .profile-card .bg-emerald-400) {
+  background-color: #a78bfa !important;
+}
+
+/* Light Theme - Vertical Accent */
+:global(html[data-theme="light"] .profile-card > span.pointer-events-none) {
+  background: linear-gradient(to bottom, #8b5cf6, #6366f1) !important;
+}
+
+/* Light Theme - Icons */
+:global(html[data-theme="light"] .profile-card .icon.text-emerald-300),
+:global(html[data-theme="light"] .profile-card .icon.text-emerald-400) {
+  color: #8b5cf6 !important;
+}
+/* Light Theme - Profile Photo */
+:global(html[data-theme="light"] .profile-photo-dark) {
+  display: none;
+}
+
+:global(html[data-theme="light"] .profile-photo-frame) {
+  background: #ffffff !important;
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.18) !important;
+  outline: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+:global(html[data-theme="light"] .profile-photo-frame img) {
+  border-color: #8b5cf6;
+}
+
+:global(html[data-theme="dark"] .profile-photo-light) {
+  display: none;
 }
 </style>
