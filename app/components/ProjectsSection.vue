@@ -436,7 +436,7 @@ onMounted(() => {
     vx: (Math.random() - 0.5) * 0.8,
     vy: (Math.random() - 0.5) * 0.8,
     size: Math.random() * 2 + 1,
-    color: Math.random() > 0.5 ? "#10b981" : "#06b6d4",
+    color: Math.random() > 0.5 ? "#a78bfa" : "#818cf8",
   }));
 
   const draw = () => {
@@ -462,7 +462,7 @@ onMounted(() => {
 
         if (dist < 110) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(16, 185, 129, ${0.2 * (1 - dist / 110)})`;
+          ctx.strokeStyle = `rgba(139, 92, 246, ${0.2 * (1 - dist / 110)})`;
           ctx.lineWidth = 0.8;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
@@ -475,7 +475,7 @@ onMounted(() => {
 
         if (mDist < mouse.radius) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(6, 182, 212, ${0.4 * (1 - mDist / mouse.radius)})`;
+          ctx.strokeStyle = `rgba(129, 140, 248, ${0.4 * (1 - mDist / mouse.radius)})`;
           ctx.lineWidth = 1;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
@@ -520,5 +520,111 @@ onUnmounted(() => {
 
 .animate-dot-pulse {
   animation: dot-pulse 1.4s ease-in-out infinite;
+}
+/* Light Theme - Projects Section */
+:global(html[data-theme="light"] #projects) {
+  background: #f8fafc !important;
+}
+
+/* Grid Pattern */
+:global(
+  html[data-theme="light"] #projects > div:first-child > div:first-child
+) {
+  opacity: 0.5 !important;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.08) 1px, transparent 1px) !important;
+}
+
+/* Background Glows */
+:global(
+  html[data-theme="light"] #projects > div:first-child > div:nth-child(2)
+),
+:global(
+  html[data-theme="light"] #projects > div:first-child > div:nth-child(3)
+),
+:global(
+  html[data-theme="light"] #projects > div:first-child > div:nth-child(4)
+) {
+  opacity: 0.35 !important;
+}
+
+/* Section Badge */
+:global(
+  html[data-theme="light"] #projects .rounded-full.border-emerald-500\/30
+) {
+  background: #ede9fe !important;
+  border-color: rgba(139, 92, 246, 0.25) !important;
+  color: #7c3aed !important;
+}
+
+/* Badge Dot */
+:global(html[data-theme="light"] #projects .animate-dot-pulse) {
+  background: #8b5cf6 !important;
+}
+
+/* Section Title */
+:global(html[data-theme="light"] #projects h2) {
+  color: #0f172a !important;
+}
+
+/* Gradient Title */
+:global(html[data-theme="light"] #projects h2 span) {
+  background-image: linear-gradient(
+    to right,
+    #7c3aed,
+    #6366f1,
+    #2563eb
+  ) !important;
+}
+
+/* Subtitle */
+:global(html[data-theme="light"] #projects h2 + p) {
+  color: #64748b !important;
+}
+/* Light Theme - Project Cards */
+:global(html[data-theme="light"] #projects article) {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+/* Card Hover */
+:global(html[data-theme="light"] #projects article:hover) {
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.09);
+}
+
+/* Project Image Background */
+:global(html[data-theme="light"] #projects article > div:first-child) {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Project Title */
+:global(html[data-theme="light"] #projects article h3) {
+  color: #0f172a !important;
+}
+
+/* Project Title Hover */
+:global(html[data-theme="light"] #projects article:hover h3) {
+  color: #7c3aed !important;
+}
+
+/* Project Description */
+:global(html[data-theme="light"] #projects article p) {
+  color: #64748b !important;
+}
+
+/* Project Details Button */
+:global(html[data-theme="light"] #projects article button) {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+}
+
+/* Button Hover */
+:global(html[data-theme="light"] #projects article button:hover) {
+  background: #6d28d9 !important;
 }
 </style>
