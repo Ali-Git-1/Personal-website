@@ -485,7 +485,7 @@ function startBubbles(canvas) {
 
     ctx.clearRect(0, 0, width, height);
 
-    if (Math.random() < 0.08) spawnBubble();
+    if (Math.random() < 0.2) spawnBubble();
 
     bubbles.forEach((bubble) => {
       bubble.phase += bubble.phaseSpeed * dt;
