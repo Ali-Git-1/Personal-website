@@ -10,13 +10,12 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: "fa",
         dir: "rtl",
-        "data-theme": "light",
       },
 
       script: [
         {
           innerHTML:
-            'try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}',
+            'var t="light";try{if(localStorage.getItem("theme")==="dark")t="dark"}catch(e){}document.documentElement.dataset.theme=t',
         },
       ],
 
