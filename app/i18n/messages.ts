@@ -53,15 +53,15 @@ export const messages = {
         greeting: "سلام، علی هستم؛",
         role: "توسعه‌دهنده فول‌استک وب",
         paragraph:
-          "با Vue.js، TypeScript و Node.js محصولات وب می‌سازم؛ از رابط کاربری تا API و پایگاه داده. برایم مهم است کدی بنویسم که تمیز، امن و قابل نگهداری باشد.",
+          "با Vue.js، react ، TypeScript و Node.js محصولات وب می‌سازم؛ از رابط کاربری تا API و پایگاه داده. برایم مهم است کدی بنویسم که تمیز، امن و قابل نگهداری باشد.",
       },
       progress: "پیشرفت مسیر",
       cta: { projects: "مشاهده نمونه‌کارها", contact: "ارتباط با من" },
     },
 
     profile: {
-      imageAlt: "تصویر پروفایل علی عربپور",
-      name: "علی عربپور",
+      imageAlt: "تصویر پروفایل علی عرب‌پور",
+      name: "علی عرب‌پور",
       role: "توسعه دهنده وب",
       status: "آماده برای همکاری",
       location: "شیراز، ایران",
@@ -198,7 +198,7 @@ export const messages = {
         greeting: "Hi, I'm Ali",
         role: "Full-Stack Web Developer",
         paragraph:
-          "I build web products with Vue.js, TypeScript and Node.js, from the user interface to the API and database. I care about writing clean, secure and maintainable code.",
+          "I build web products with Vue.js, react, TypeScript and Node.js, from the user interface to the API and database. I care about writing clean, secure and maintainable code.",
       },
       progress: "Learning progress",
       cta: { projects: "View projects", contact: "Contact me" },

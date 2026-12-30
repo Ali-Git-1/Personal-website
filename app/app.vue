@@ -5,7 +5,7 @@
         isLightTheme
           ? 'min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-cyan-200 selection:text-slate-900 transition-all duration-500 ease-in-out'
           : 'min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900 transition-all duration-500 ease-in-out',
-        isSwitching ? 'scale-[0.98] blur-[2px]' : 'scale-100 blur-0',
+        isSwitching ? 'opacity-70' : 'opacity-100',
       ]"
     >
       <header class="sticky top-5 z-50 mx-auto w-[92%] max-w-7xl">
@@ -38,6 +38,7 @@
               v-for="link in links"
               :key="link.id"
               :data-id="link.id"
+              :aria-label="t('nav.' + link.id)"
               :href="'#' + link.id"
               :class="[
                 'flex shrink-0 items-center justify-center gap-0 rounded-lg px-2 py-2 text-[10px] font-medium transition-all duration-300 sm:gap-2 sm:rounded-xl sm:px-3.5 sm:py-2.5 sm:text-sm',
@@ -169,15 +170,18 @@ const toggleTheme = async () => {
 
   isSwitching.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 800));
+  await new Promise((resolve) => setTimeout(resolve, 150));
 
   isLightTheme.value = !isLightTheme.value;
 
   const theme = isLightTheme.value ? "light" : "dark";
 
   document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {}
 
-  await new Promise((resolve) => setTimeout(resolve, 750));
+  await new Promise((resolve) => setTimeout(resolve, 150));
 
   isSwitching.value = false;
 };
@@ -213,7 +217,7 @@ const switchLanguage = async (nextLang: string) => {
 
   isSwitching.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 850));
+  await new Promise((resolve) => setTimeout(resolve, 150));
 
   await router.push({
     path: route.fullPath.replace(/^\/(fa|en)(?=\/|$)/, `/${nextLang}`),
@@ -238,11 +242,11 @@ const switchLanguage = async (nextLang: string) => {
     });
   });
 
-  await new Promise((resolve) => setTimeout(resolve, 550));
+  await new Promise((resolve) => setTimeout(resolve, 50));
 
   isSwitching.value = false;
 
-  await new Promise((resolve) => setTimeout(resolve, 550));
+  await new Promise((resolve) => setTimeout(resolve, 50));
   await nextTick();
 
   window.scrollTo({
@@ -254,7 +258,6 @@ const switchLanguage = async (nextLang: string) => {
   updatePill();
 };
 
-const menuOpen = ref(false);
 const activeId = ref("about");
 const navRef = ref<HTMLElement | null>(null);
 
@@ -317,12 +320,8 @@ const links = [
 let rafId: number | undefined;
 
 let locked = false;
-const ease = (x: number): number =>
-  x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
 const goTo = async (id: string) => {
-  menuOpen.value = false;
-
   if (rafId !== undefined) {
     cancelAnimationFrame(rafId);
     rafId = undefined;
@@ -330,7 +329,12 @@ const goTo = async (id: string) => {
 
   await nextTick();
 
-  const el = document.getElementById(id);
+  let el = document.getElementById(id);
+  if (!el) {
+    await router.push(`/${lang.value}`);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    el = document.getElementById(id);
+  }
   if (!el) return;
 
   activeId.value = id;
@@ -402,6 +406,20 @@ onMounted(() => {
   nextTick(updatePill);
   window.addEventListener("resize", updatePill);
 });
+watch(
+  () => route.path,
+  () => {
+    setTimeout(() => {
+      observer?.disconnect();
+      links.forEach((l) => {
+        const el = document.getElementById(l.id);
+        if (el) observer?.observe(el);
+      });
+      updatePill();
+    }, 300);
+  },
+);
+
 onBeforeUnmount(() => {
   observer?.disconnect();
   window.removeEventListener("resize", updatePill);
@@ -414,12 +432,12 @@ const currentProject = computed(() =>
 const pageTitle = computed(() => {
   if (currentProject.value) {
     return lang.value === "fa"
-      ? `${currentProject.value.fa.title} | علی عربپور`
+      ? `${currentProject.value.fa.title} | علی عرب‌پور`
       : `${currentProject.value.en.title} | Ali Arabpour`;
   }
 
   return lang.value === "fa"
-    ? "علی عربپور | توسعه‌دهنده فول‌استک وب"
+    ? "علی عرب‌پور | توسعه‌دهنده فول‌استک وب"
     : "Ali Arabpour | Full-Stack Web Developer";
 });
 
@@ -429,7 +447,7 @@ const pageDescription = computed(() => {
   }
 
   return lang.value === "fa"
-    ? "علی عربپور، توسعه‌دهنده فول‌استک وب؛ متخصص طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن با Vue.js، React، TypeScript و Node.js."
+    ? "علی عرب‌پور، توسعه‌دهنده فول‌استک وب؛ متخصص طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن با Vue.js، React، TypeScript و Node.js."
     : "Ali Arabpour, Full-Stack Web Developer specializing in modern web applications using Vue.js, React, TypeScript and Node.js.";
 });
 
@@ -505,12 +523,12 @@ useHead({
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
-        name: "علی عربپور",
+        name: "علی عرب‌پور",
         alternateName: ["Ali Arabpour", "علی عرب پور"],
         url: "https://aliarabpour.ir/",
         jobTitle: "توسعه‌دهنده فول‌استک وب",
         description:
-          "علی عربپور، توسعه‌دهنده فول‌استک وب و فعال در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن.",
+          "علی عرب‌پور، توسعه‌دهنده فول‌استک وب و فعال در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن.",
         sameAs: [
           "https://github.com/Ali-Git-1",
           "https://www.linkedin.com/in/ali-arabpour-b6b10343b/",
@@ -520,107 +538,15 @@ useHead({
   ],
 });
 
-const particleCanvas = ref<HTMLCanvasElement | null>(null);
-
-let animId: number | null = null;
-let handleResize: (() => void) | null = null;
-let handleMouseMove: ((e: MouseEvent) => void) | null = null;
-
 onMounted(() => {
-  isLightTheme.value = true;
-  document.documentElement.dataset.theme = "light";
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem("theme");
+  } catch {}
+  isLightTheme.value = saved !== "dark";
   document.documentElement.dataset.theme = isLightTheme.value
     ? "light"
     : "dark";
-  const canvas = particleCanvas.value;
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const parent = canvas.parentElement!;
-  let w = (canvas.width = parent.offsetWidth);
-  let h = (canvas.height = parent.offsetHeight);
-
-  handleResize = () => {
-    const parent = canvas.parentElement;
-    if (!parent) return;
-    w = canvas.width = parent.offsetWidth;
-    h = canvas.height = parent.offsetHeight;
-  };
-  window.addEventListener("resize", handleResize);
-
-  const mouse: { x: number | null; y: number | null; radius: number } = {
-    x: null,
-    y: null,
-    radius: 120,
-  };
-
-  handleMouseMove = (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  };
-  window.addEventListener("mousemove", handleMouseMove);
-
-  const count = Math.min(Math.floor((w * h) / 12000), 50);
-  const particles = Array.from({ length: count }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.8,
-    vy: (Math.random() - 0.5) * 0.8,
-    size: Math.random() * 2 + 1,
-    color: Math.random() > 0.5 ? "#10b981" : "#06b6d4",
-  }));
-
-  const draw = () => {
-    ctx.clearRect(0, 0, w, h);
-    particles.forEach((p, i) => {
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.fill();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        if (!p2) continue;
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 110) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(16, 185, 129, ${0.2 * (1 - dist / 110)})`;
-          ctx.lineWidth = 0.8;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
-
-      if (mouse.x !== null && mouse.y !== null) {
-        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (mDist < mouse.radius) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(6, 182, 212, ${0.4 * (1 - mDist / mouse.radius)})`;
-          ctx.lineWidth = 1;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-      }
-    });
-    animId = requestAnimationFrame(draw);
-  };
-  draw();
-});
-
-onUnmounted(() => {
-  if (animId) cancelAnimationFrame(animId);
-  if (handleResize) window.removeEventListener("resize", handleResize);
-  if (handleMouseMove) window.removeEventListener("mousemove", handleMouseMove);
 });
 </script>
 
