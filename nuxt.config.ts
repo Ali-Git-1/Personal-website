@@ -11,7 +11,15 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: "fa",
         dir: "rtl",
+        "data-theme": "light",
       },
+
+      script: [
+        {
+          innerHTML:
+            'try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}',
+        },
+      ],
 
       title: "علی عرب‌پور | توسعه‌دهنده فول‌استک وب",
 
