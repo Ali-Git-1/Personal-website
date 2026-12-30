@@ -1,44 +1,7 @@
 <script setup>
-const lang = inject("lang");
 const t = inject("t");
 
 const year = new Date().getFullYear();
-
-const contactSection = ref(null);
-let revealObserver = null;
-
-onMounted(() => {
-  const section = contactSection.value;
-  if (!section) return;
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  if (reduceMotion) {
-    section.classList.add("is-visible");
-    return;
-  }
-
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        } else {
-          entry.target.classList.remove("is-visible");
-        }
-      });
-    },
-    { threshold: 0.1 },
-  );
-
-  revealObserver.observe(section);
-});
-
-onUnmounted(() => {
-  revealObserver?.disconnect();
-});
 
 const quickLinks = computed(() => [
   { href: "#about", label: t("footer.links.about") },
@@ -46,39 +9,12 @@ const quickLinks = computed(() => [
   { href: "#projects", label: t("footer.links.projects") },
   { href: "#contact", label: t("footer.links.contact") },
 ]);
-
-const contactLinks = [
-  {
-    key: "whatsapp",
-    title: "WhatsApp",
-    href: "https://wa.me/989178975867",
-  },
-  {
-    key: "telegram",
-    title: "Telegram",
-    href: "https://t.me/+989178975867",
-  },
-  {
-    key: "eitaa",
-    title: "ایتا",
-    href: "https://eitaa.com/09178975867",
-    image: "/icons/eitaa.png",
-  },
-  {
-    key: "rubika",
-    title: "روبیکا",
-    href: "https://rubika.ir/09178975867",
-    image: "/icons/rubika.png",
-  },
-];
-const imageContactLinks = contactLinks.filter((item) => item.image);
 </script>
 
 <template>
   <footer
     id="contact"
-    ref="contactSection"
-    class="scroll-reveal border-t border-slate-800 bg-slate-950 pt-16 pb-8 transition-colors duration-300 [html[data-theme='light']_&]:border-slate-200 [html[data-theme='light']_&]:bg-white"
+    class="border-t border-slate-800 bg-slate-950 pt-16 pb-8 transition-colors duration-300 [html[data-theme='light']_&]:border-slate-200 [html[data-theme='light']_&]:bg-white"
   >
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
@@ -87,7 +23,7 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
           <div
             class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent [html[data-theme='light']_&]:from-blue-600 [html[data-theme='light']_&]:to-violet-600"
           >
-            &lt;NinjaCoder /&gt;
+            Ali Arabpour
           </div>
 
           <p
@@ -131,7 +67,7 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
           <p
             class="text-slate-400 text-xs mb-4 [html[data-theme='light']_&]:text-slate-600"
           >
-            09178975867
+            <a href="tel:+989178975867" dir="ltr">09178975867</a>
           </p>
 
           <div class="flex flex-wrap gap-3">
@@ -141,6 +77,7 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
               target="_blank"
               rel="noopener noreferrer"
               title="WhatsApp"
+              aria-label="WhatsApp"
               class="p-3 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-emerald-600 transition-all duration-300 [html[data-theme='light']_&]:bg-slate-100 [html[data-theme='light']_&]:text-slate-600 [html[data-theme='light']_&]:hover:bg-blue-600 [html[data-theme='light']_&]:hover:text-white"
             >
               <svg
@@ -161,6 +98,7 @@ const imageContactLinks = contactLinks.filter((item) => item.image);
               target="_blank"
               rel="noopener noreferrer"
               title="Telegram"
+              aria-label="Telegram"
               class="p-3 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-emerald-600 transition-all duration-300 [html[data-theme='light']_&]:bg-slate-100 [html[data-theme='light']_&]:text-slate-600 [html[data-theme='light']_&]:hover:bg-blue-600 [html[data-theme='light']_&]:hover:text-white"
             >
               <svg
