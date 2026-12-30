@@ -95,6 +95,7 @@
             </div>
             <button
               type="button"
+              :disabled="isSwitching"
               @click="toggleTheme"
               :aria-label="
                 isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'
@@ -104,7 +105,6 @@
               <Transition name="theme-icon" mode="out-in">
                 <svg
                   v-if="!isLightTheme"
-                  :disabled="isSwitching"
                   key="moon"
                   class="h-5 w-5"
                   viewBox="0 0 24 24"
@@ -139,7 +139,7 @@
         </div>
       </header>
 
-      <template v-if="route.params.id === undefined">
+      <template v-if="!route.params.id">
         <HeroSection />
         <SkillsSection />
       </template>
@@ -170,20 +170,23 @@ const toggleTheme = async () => {
 
   isSwitching.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 150));
-
-  isLightTheme.value = !isLightTheme.value;
-
-  const theme = isLightTheme.value ? "light" : "dark";
-
-  document.documentElement.dataset.theme = theme;
   try {
-    localStorage.setItem("theme", theme);
-  } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 150));
 
-  await new Promise((resolve) => setTimeout(resolve, 150));
+    isLightTheme.value = !isLightTheme.value;
 
-  isSwitching.value = false;
+    const theme = isLightTheme.value ? "light" : "dark";
+
+    document.documentElement.dataset.theme = theme;
+
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  } finally {
+    isSwitching.value = false;
+  }
 };
 const isSwitching = ref(false);
 
@@ -217,45 +220,47 @@ const switchLanguage = async (nextLang: string) => {
 
   isSwitching.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 150));
+  try {
+    await new Promise((resolve) => setTimeout(resolve, 150));
 
-  await router.push({
-    path: route.fullPath.replace(/^\/(fa|en)(?=\/|$)/, `/${nextLang}`),
-  });
+    await router.push({
+      path: route.fullPath.replace(/^\/(fa|en)(?=\/|$)/, `/${nextLang}`),
+    });
 
-  await nextTick();
+    await nextTick();
 
-  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: savedScrollY,
+        left: 0,
+        behavior: "instant",
+      });
+
+      requestAnimationFrame(() => {
+        updatePill();
+
+        window.scrollTo({
+          top: savedScrollY,
+          left: 0,
+          behavior: "instant",
+        });
+      });
+    });
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    await nextTick();
+
     window.scrollTo({
       top: savedScrollY,
       left: 0,
       behavior: "instant",
     });
 
-    requestAnimationFrame(() => {
-      updatePill();
-      window.scrollTo({
-        top: savedScrollY,
-        left: 0,
-        behavior: "instant",
-      });
-    });
-  });
-
-  await new Promise((resolve) => setTimeout(resolve, 50));
-
-  isSwitching.value = false;
-
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  await nextTick();
-
-  window.scrollTo({
-    top: savedScrollY,
-    left: 0,
-    behavior: "instant",
-  });
-
-  updatePill();
+    updatePill();
+  } finally {
+    isSwitching.value = false;
+  }
 };
 
 const activeId = ref("about");
@@ -327,13 +332,23 @@ const goTo = async (id: string) => {
     rafId = undefined;
   }
 
+  locked = false;
+
   await nextTick();
 
   let el = document.getElementById(id);
+
   if (!el) {
     await router.push(`/${lang.value}`);
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    el = document.getElementById(id);
+    await nextTick();
+
+    for (let i = 0; i < 10; i++) {
+      el = document.getElementById(id);
+
+      if (el) break;
+
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
   }
   if (!el) return;
 
@@ -370,35 +385,37 @@ const goTo = async (id: string) => {
 
 let observer: IntersectionObserver | undefined;
 onMounted(() => {
-  observer = new IntersectionObserver(
-    () => {
-      if (locked) return;
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver(
+      () => {
+        if (locked) return;
 
-      const center = window.innerHeight / 2;
+        const center = window.innerHeight / 2;
 
-      const currentSection = links
-        .map((link) => document.getElementById(link.id))
-        .filter((el): el is HTMLElement => el !== null)
-        .map((el) => {
-          const rect = el.getBoundingClientRect();
+        const currentSection = links
+          .map((link) => document.getElementById(link.id))
+          .filter((el): el is HTMLElement => el !== null)
+          .map((el) => {
+            const rect = el.getBoundingClientRect();
 
-          const distance =
-            center < rect.top
-              ? rect.top - center
-              : center > rect.bottom
-                ? center - rect.bottom
-                : 0;
+            const distance =
+              center < rect.top
+                ? rect.top - center
+                : center > rect.bottom
+                  ? center - rect.bottom
+                  : 0;
 
-          return { id: el.id, distance };
-        })
-        .sort((a, b) => a.distance - b.distance)[0];
+            return { id: el.id, distance };
+          })
+          .sort((a, b) => a.distance - b.distance)[0];
 
-      if (currentSection) {
-        activeId.value = currentSection.id;
-      }
-    },
-    { rootMargin: "-45% 0px -50% 0px" },
-  );
+        if (currentSection) {
+          activeId.value = currentSection.id;
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+  }
   links.forEach((l) => {
     const el = document.getElementById(l.id);
     if (el) observer?.observe(el);
@@ -406,28 +423,50 @@ onMounted(() => {
   nextTick(updatePill);
   window.addEventListener("resize", updatePill);
 });
+let observerTimeout: ReturnType<typeof setTimeout> | undefined;
+
 watch(
   () => route.path,
-  () => {
-    setTimeout(() => {
+  async () => {
+    if (observerTimeout) {
+      clearTimeout(observerTimeout);
+    }
+
+    await nextTick();
+
+    observerTimeout = setTimeout(() => {
       observer?.disconnect();
-      links.forEach((l) => {
-        const el = document.getElementById(l.id);
+
+      links.forEach((link) => {
+        const el = document.getElementById(link.id);
         if (el) observer?.observe(el);
       });
+
       updatePill();
     }, 300);
   },
 );
 
 onBeforeUnmount(() => {
+  if (rafId !== undefined) {
+    cancelAnimationFrame(rafId);
+    rafId = undefined;
+  }
+  if (observerTimeout) {
+    clearTimeout(observerTimeout);
+  }
+
   observer?.disconnect();
   window.removeEventListener("resize", updatePill);
 });
 
-const currentProject = computed(() =>
-  projects.find((p) => p.id === route.params.id),
-);
+const currentProject = computed(() => {
+  const id = route.params.id;
+
+  if (typeof id !== "string") return undefined;
+
+  return projects.find((project) => project.id === id);
+});
 
 const pageTitle = computed(() => {
   if (currentProject.value) {
@@ -520,20 +559,27 @@ useHead({
   script: [
     {
       type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: "علی عرب‌پور",
-        alternateName: ["Ali Arabpour", "علی عرب پور"],
-        url: "https://aliarabpour.ir/",
-        jobTitle: "توسعه‌دهنده فول‌استک وب",
-        description:
-          "علی عرب‌پور، توسعه‌دهنده فول‌استک وب و فعال در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن.",
-        sameAs: [
-          "https://github.com/Ali-Git-1",
-          "https://www.linkedin.com/in/ali-arabpour-b6b10343b/",
-        ],
-      }),
+      innerHTML: computed(() =>
+        JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "علی عرب‌پور",
+          alternateName: ["Ali Arabpour", "علی عرب پور"],
+          url: "https://aliarabpour.ir/",
+          jobTitle:
+            lang.value === "fa"
+              ? "توسعه‌دهنده فول‌استک وب"
+              : "Full-Stack Web Developer",
+          description:
+            lang.value === "fa"
+              ? "علی عرب‌پور، توسعه‌دهنده فول‌استک وب و فعال در زمینه طراحی و توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن."
+              : "Ali Arabpour, Full-Stack Web Developer specializing in modern websites and web applications.",
+          sameAs: [
+            "https://github.com/Ali-Git-1",
+            "https://www.linkedin.com/in/ali-arabpour-b6b10343b/",
+          ],
+        }),
+      ),
     },
   ],
 });
