@@ -2,35 +2,8 @@
   <section
     id="skills"
     ref="skillsSection"
-    class="relative py-24 bg-slate-950/70 border-y border-slate-800/80 overflow-hidden scroll-reveal"
+    class="relative py-24 bg-slate-950/70 border-y border-slate-800/80 overflow-hidden"
   >
-    <div
-      class="absolute top-6 left-10 text-8xl font-mono text-emerald-400/20 select-none pointer-events-none font-black float-slow"
-    >
-      &lt;/&gt;
-    </div>
-
-    <div
-      class="absolute bottom-6 right-10 text-9xl font-mono text-cyan-400/20 select-none pointer-events-none font-black float-medium"
-    >
-      { }
-    </div>
-
-    <div
-      class="absolute -top-6 left-10 text-8xl font-mono text-slate-800/20 select-none pointer-events-none font-black float-medium"
-    >
-      &lt;/&gt;
-    </div>
-    <div
-      class="absolute bottom-4 right-10 text-9xl font-mono text-slate-800/20 select-none pointer-events-none font-black float-slow"
-    >
-      { }
-    </div>
-    <div
-      class="absolute top-1/2 left-1/3 text-7xl font-mono text-slate-800/10 select-none pointer-events-none float-medium"
-    >
-      =&gt;
-    </div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
@@ -233,52 +206,12 @@ onMounted(() => {
 
   revealObserver.observe(section);
 });
-
 onUnmounted(() => {
   revealObserver?.disconnect();
 });
 </script>
 
 <style>
-@keyframes blob {
-  0%,
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(40px, -50px) scale(1.15);
-  }
-  66% {
-    transform: translate(-30px, 30px) scale(0.9);
-  }
-}
-
-.animate-blob {
-  animation: blob 5s infinite ease-in-out;
-  will-change: transform;
-}
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-15px);
-  }
-}
-.float-slow {
-  animation: float 3s ease-in-out infinite;
-  will-change: transform;
-}
-
-.float-medium {
-  animation: float 3s ease-in-out infinite 0.5s;
-  will-change: transform;
-}
 .skills-fade-enter-active,
 .skills-fade-leave-active {
   transition:
@@ -303,16 +236,6 @@ onUnmounted(() => {
 html[data-theme="light"] #skills {
   background: #f8fafc !important;
   border-color: rgba(148, 163, 184, 0.2) !important;
-}
-
-/* Decorative Code Symbols */
-html[data-theme="light"] #skills > div > div[class*="text-emerald-400"],
-html[data-theme="light"] #skills > div > div[class*="text-cyan-400"] {
-  color: rgba(139, 92, 246, 0.12) !important;
-}
-
-html[data-theme="light"] #skills > div > div[class*="text-slate-800"] {
-  color: rgba(99, 102, 241, 0.07) !important;
 }
 
 /* Section Title */
@@ -366,12 +289,12 @@ html[data-theme="light"] #skills .grid > div:hover {
 }
 
 /* Skill Icons */
-html[data-theme="light"] #skills .grid > div > div {
+html[data-theme="light"] #skills .grid > div > div:first-child {
   color: #7c3aed !important;
 }
 
 /* Skill Names */
-html[data-theme="light"] #skills .grid > div p {
+html[data-theme="light"] #skills .grid > div > div:last-child {
   color: #334155 !important;
 }
 </style>
