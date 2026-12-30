@@ -1,15 +1,13 @@
 <template>
   <section
     id="about"
-    class="relative pt-10 pb-20 md:pt-16 md:pb-32 overflow-hidden scroll-reveal"
+    class="relative pt-10 pb-20 md:pt-16 md:pb-32 overflow-hidden"
   >
     <canvas
       ref="codeRainCanvas"
-      class="absolute inset-0 w-full h-full opacity-30 pointer-events-none"
+      class="absolute inset-0 w-full h-full opacity-30 opacity-15 pointer-events-none"
       aria-hidden="true"
     ></canvas>
-
-    <div class="scan-line pointer-events-none"></div>
 
     <div
       class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(16,185,129,0.08),transparent_50%)] pointer-events-none"
@@ -25,7 +23,7 @@
         class="about-intro-card relative rounded-2xl border border-emerald-500/20 bg-slate-900/60 backdrop-blur-sm p-6 sm:p-8 shadow-xl shadow-emerald-500/5 order-2 text-center lg:order-none lg:col-start-2 lg:row-start-2"
       >
         <h1
-          class="about-intro-title text-base min-[360px]:text-lg sm:text-4xl lg:text-4xl font-black text-white whitespace-nowrap sm:whitespace-normal"
+          class="about-intro-title text-2xl sm:text-4xl font-black text-white"
         >
           {{ t("about.intro.greeting") }}
           <br />
@@ -51,7 +49,7 @@
         class="order-4 flex flex-col gap-4 lg:order-none lg:col-start-2 lg:row-start-3"
       >
         <div
-          class="about-stats-grid grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cyan-400/20 bg-cyan-400/15 lg:grid-cols-5"
+          class="about-stats-grid grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-cyan-400/20 bg-cyan-400/15"
           role="tablist"
         >
           <button
@@ -61,7 +59,7 @@
             role="tab"
             :aria-selected="selectedIndex === index"
             :class="[
-              'group flex items-center gap-3 p-4 text-start transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60',
+              'group flex flex-col items-center gap-2 p-3 text-center transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60',
               selectedIndex === index
                 ? 'bg-cyan-500/15'
                 : 'bg-slate-950/90 hover:bg-cyan-500/5',
@@ -203,14 +201,6 @@ const selectedIndex = ref(0);
 
 const stats = computed(() => [
   {
-    value: "Full-Stack",
-    labelKey: "about.stats.frontend.label",
-    detailKey: "about.stats.frontend.detail",
-    icon: "M16 18l6-6-6-6 M8 6l-6 6 6 6",
-    tags: [],
-    progress: null,
-  },
-  {
     value: "Front-End",
     labelKey: "about.stats.front.label",
     detailKey: "about.stats.front.detail",
@@ -234,18 +224,11 @@ const stats = computed(() => [
     progress: null,
   },
   {
-    value: "3+",
+    value: "3",
     labelKey: "about.stats.projects.label",
     detailKey: "about.stats.projects.detail",
     icon: "M3 7h18v12H3z M9 7V5h6v2 M3 12h18",
     tags: ["Portfolio", "Landing"],
-    progress: null,
-  },
-  {
-    value: "2+",
-    labelKey: "about.stats.years.label",
-    detailKey: "about.stats.years.detail",
-    icon: "M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
     progress: null,
   },
 ]);

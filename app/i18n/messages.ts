@@ -32,7 +32,7 @@ export const messages = {
 
         projects: {
           label: "پروژه تکمیل‌شده",
-          detail: "پروژه‌های شخصی و کاری با تمرکز بر کیفیت کد",
+          detail: "پروژه‌های شخصی با تمرکز بر کیفیت کد",
         },
         years: {
           label: "سال فعالیت",
@@ -53,7 +53,7 @@ export const messages = {
         greeting: "سلام، علی هستم؛",
         role: "توسعه‌دهنده فول‌استک وب",
         paragraph:
-          "به طراحی و توسعه محصولات نرم‌افزاری مدرن، کاربردی و مقیاس‌پذیر علاقه‌مندم. تمرکز من بر ساخت تجربه‌های کاربری جذاب، توسعه رابط‌های کاربری پویا و پیاده‌سازی منطق سمت سرور است. در مسیر توسعه پروژه‌هایم از فناوری‌هایی مانند JavaScript، TypeScript، Vue.js، Nuxt.js، React و Next.js در بخش فرانت‌اند و Node.js، Express.js، NestJS و MongoDB در بخش بک‌اند استفاده می‌کنم. برای من برنامه‌نویسی تنها به نوشتن کد محدود نمی‌شود؛ بلکه درک معماری پروژه، انتخاب راهکارهای مناسب، بهینه‌سازی عملکرد و توجه به کیفیت و امنیت نرم‌افزار اهمیت زیادی دارد. همواره تلاش می‌کنم با یادگیری مستمر، تجربه عملی و حل مسائل واقعی، مهارت‌هایم را گسترش دهم و ایده‌ها را به محصولات نرم‌افزاری قابل اعتماد تبدیل کنم.",
+          "با Vue.js، TypeScript و Node.js محصولات وب می‌سازم؛ از رابط کاربری تا API و پایگاه داده. برایم مهم است کدی بنویسم که تمیز، امن و قابل نگهداری باشد.",
       },
       progress: "پیشرفت مسیر",
       cta: { projects: "مشاهده نمونه‌کارها", contact: "ارتباط با من" },
@@ -65,7 +65,7 @@ export const messages = {
       role: "توسعه دهنده وب",
       status: "آماده برای همکاری",
       location: "شیراز، ایران",
-      education: ["دیپلم رشته گرافیک رایانه", "کاردانی نرمافزار کامپیوتر"],
+      education: ["دیپلم گرافیک رایانه", "دانشجوی کاردانی نرم‌افزار کامپیوتر"],
       availabilityTitle: "شرایط همکاری",
       availability: ["تماموقت", "پاره وقت", "ریموت"],
       contactTitle: "راههای ارتباطی",
@@ -177,7 +177,7 @@ export const messages = {
 
         projects: {
           label: "Completed projects",
-          detail: "Personal and client projects with a focus on code quality",
+          detail: "Personal projects with a focus on code quality",
         },
         years: {
           label: "Years of experience",
@@ -196,9 +196,9 @@ export const messages = {
 
       intro: {
         greeting: "Hi, I'm Ali",
-        role: "— A Full-Stack Web Developer",
+        role: "Full-Stack Web Developer",
         paragraph:
-          "I'm passionate about designing and developing modern, practical, and scalable software products. My focus is on creating engaging user experiences, building dynamic user interfaces, and implementing server-side logic. Throughout my development journey, I work with technologies such as JavaScript, TypeScript, Vue.js, Nuxt.js, React, and Next.js on the frontend, as well as Node.js, Express.js, NestJS, and MongoDB on the backend. For me, programming goes beyond simply writing code. Understanding software architecture, choosing the right solutions, optimizing performance, and maintaining software quality and security are equally important. I continuously strive to expand my skills through ongoing learning, hands-on experience, and solving real-world problems, turning ideas into reliable software products.",
+          "I build web products with Vue.js, TypeScript and Node.js, from the user interface to the API and database. I care about writing clean, secure and maintainable code.",
       },
       progress: "Learning progress",
       cta: { projects: "View projects", contact: "Contact me" },
@@ -212,7 +212,7 @@ export const messages = {
       location: "Shiraz, Iran",
       education: [
         "Diploma in Computer Graphics",
-        "Associate in Computer Software",
+        "Associate Degree in Computer Software (in progress)",
       ],
       availabilityTitle: "Availability",
       availability: ["Full-time", "Part-time", "Remote"],
