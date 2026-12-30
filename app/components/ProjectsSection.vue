@@ -77,6 +77,7 @@
             <img
               :src="src(project.images[0])"
               :alt="locale(project).title"
+              loading="lazy"
               class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </div>
@@ -148,14 +149,14 @@
                 class="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/70 px-3 py-2 text-white hover:bg-slate-900"
                 @click="move(-1)"
               >
-                ‹
+                <span class="inline-block rtl:rotate-180">‹</span>
               </button>
               <button
                 type="button"
                 class="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-950/70 px-3 py-2 text-white hover:bg-slate-900"
                 @click="move(1)"
               >
-                ›
+                <span class="inline-block rtl:rotate-180">›</span>
               </button>
             </div>
             <div class="flex gap-2 overflow-x-auto p-3">
@@ -309,7 +310,8 @@ const open = (p: Project): void => {
 };
 
 const close = (): void => {
-  router.back();
+  if (window.history.state?.back) router.back();
+  else router.push(`/${lang.value}`);
 };
 
 watch(
@@ -370,8 +372,9 @@ onMounted(() => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
+          revealObserver?.unobserve(entry.target);
         } else {
-          entry.target.classList.remove("is-visible");
+          // فقط یک بار اجرا می‌شود
         }
       });
     },

@@ -9,7 +9,7 @@
         >
           <img
             v-if="!imageError"
-            src="/me.jpg"
+            src="/me.webp"
             :alt="t('profile.imageAlt')"
             class="profile-photo-dark h-32 w-32 rounded-xl object-cover object-top sm:h-40 sm:w-40"
             @error="onImageError"
@@ -17,7 +17,7 @@
 
           <img
             v-if="!imageError"
-            src="/me-light.jpg"
+            src="/me-light.webp"
             :alt="t('profile.imageAlt')"
             class="profile-photo-light h-32 w-32 rounded-xl object-cover object-top sm:h-40 sm:w-40"
             @error="onImageError"

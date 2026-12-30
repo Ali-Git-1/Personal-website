@@ -314,12 +314,12 @@ export const projects: Project[] = [
       "Full-Stack",
     ],
     images: [
-      "/images/monox/monox1.png",
-      "/images/monox/monox2.png",
-      "/images/monox/monox3.png",
-      "/images/monox/monox4.png",
-      "/images/monox/monox5.png",
-      "/images/monox/monox6.png",
+      "/images/monox/monox1.webp",
+      "/images/monox/monox2.webp",
+      "/images/monox/monox3.webp",
+      "/images/monox/monox4.webp",
+      "/images/monox/monox5.webp",
+      "/images/monox/monox6.webp",
     ],
     github: "https://github.com/Ali-Git-1/Monox",
     demo: "https://ali-git-1.github.io/Monox/",
@@ -332,7 +332,7 @@ export const projects: Project[] = [
       subtitle:
         "طراحی و توسعه یک فضای دیجیتال اختصاصی برای معرفی مهارت‌ها و نمایش پروژه‌های نرم‌افزاری",
       description:
-        "وب‌سایت شخصی و پورتفولیوی تعاملی با طراحی اختصاصی در سبک سایبر، پشتیبانی از دو زبان فارسی و انگلیسی، پس‌زمینه متحرک مبتنی بر Canvas و جلوه‌های بصری پویا. توسعه‌یافته با Nuxt 3، Vue.js و TypeScript با ساختار کامپوننت‌محور و طراحی واکنش‌گرا.",
+        "وب‌سایت شخصی و پورتفولیوی تعاملی با طراحی اختصاصی در سبک سایبر، پشتیبانی از دو زبان فارسی و انگلیسی، پس‌زمینه متحرک مبتنی بر Canvas و جلوه‌های بصری پویا. توسعه‌یافته با Nuxt 4، Vue.js و TypeScript با ساختار کامپوننت‌محور و طراحی واکنش‌گرا.",
       intro: [
         "Personal Portfolio یک وب‌سایت شخصی و تعاملی است که با هدف معرفی حرفه‌ای، نمایش مهارت‌های فنی، ارائه پروژه‌های توسعه‌یافته و ایجاد یک هویت دیجیتال مستقل طراحی و پیاده‌سازی شده است.",
         "در توسعه این پروژه تلاش شده است فراتر از یک وب‌سایت معرفی ساده عمل شود و با ترکیب طراحی مدرن، جلوه‌های بصری اختصاصی و تعاملات پویا، تجربه‌ای متفاوت برای بازدیدکنندگان ایجاد شود.",
@@ -377,7 +377,7 @@ export const projects: Project[] = [
         {
           title: "توسعه رابط کاربری با Nuxt و Vue.js",
           paragraphs: [
-            "ساختار اصلی وب‌سایت با Nuxt 3 و Vue.js توسعه داده شده است. معماری کامپوننت‌محور Vue امکان تفکیک بخش‌های مختلف رابط کاربری و مدیریت مستقل اجزای صفحه را فراهم کرده است.",
+            "ساختار اصلی وب‌سایت با Nuxt 4 و Vue.js توسعه داده شده است. معماری کامپوننت‌محور Vue امکان تفکیک بخش‌های مختلف رابط کاربری و مدیریت مستقل اجزای صفحه را فراهم کرده است.",
             "در این پروژه بخش‌هایی مانند معرفی، مهارت‌ها، نمونه‌کارها و فوتر در قالب کامپوننت‌های مجزا پیاده‌سازی شده‌اند تا ساختار کد منظم‌تر و توسعه بخش‌های مختلف ساده‌تر باشد.",
           ],
         },
@@ -391,7 +391,7 @@ export const projects: Project[] = [
         {
           title: "طراحی و استایل‌دهی",
           paragraphs: [
-            "برای پیاده‌سازی رابط کاربری از Tailwind CSS و Bootstrap استفاده شده است.",
+            "برای پیاده‌سازی رابط کاربری از Tailwind CSS استفاده شده است.",
             "Tailwind CSS امکان طراحی سریع و کنترل دقیق استایل عناصر را فراهم کرده و در کنار آن، CSS برای پیاده‌سازی برخی جلوه‌های اختصاصی، انیمیشن‌ها و جزئیات بصری مورد استفاده قرار گرفته است.",
           ],
         },
@@ -428,12 +428,11 @@ export const projects: Project[] = [
         {
           title: "تکنولوژی‌ها و ابزارهای استفاده‌شده",
           items: [
-            "Nuxt 3",
+            "Nuxt 4",
             "Vue.js 3",
             "TypeScript",
             "JavaScript",
             "Tailwind CSS",
-            "Bootstrap",
             "HTML5",
             "CSS3",
             "Canvas API",
@@ -446,7 +445,7 @@ export const projects: Project[] = [
       faq: [
         {
           q: "این وب‌سایت با چه تکنولوژی‌هایی توسعه داده شده است؟",
-          a: "ساختار اصلی پروژه با Nuxt 3 و Vue.js توسعه داده شده و از TypeScript برای مدیریت نوع داده‌ها و ساختار کد استفاده شده است. Tailwind CSS و Bootstrap نیز برای طراحی رابط کاربری به کار رفته‌اند.",
+          a: "ساختار اصلی پروژه با Nuxt 4 و Vue.js توسعه داده شده و از TypeScript برای مدیریت نوع داده‌ها و ساختار کد استفاده شده است. Tailwind CSS نیز برای طراحی رابط کاربری به کار رفته‌اند.",
         },
         {
           q: "چرا از Nuxt استفاده شده است؟",
@@ -483,7 +482,7 @@ export const projects: Project[] = [
       subtitle:
         "Designing and developing a dedicated digital space to showcase skills and software projects",
       description:
-        "An interactive personal portfolio website with a custom cyber-style design, bilingual Persian/English support, Canvas-based animated background, and dynamic visual effects. Built with Nuxt 3, Vue.js, and TypeScript featuring a component-based architecture and responsive design.",
+        "An interactive personal portfolio website with a custom cyber-style design, bilingual Persian/English support, Canvas-based animated background, and dynamic visual effects. Built with Nuxt 4, Vue.js, and TypeScript featuring a component-based architecture and responsive design.",
       intro: [
         "Personal Portfolio is an interactive personal website designed and developed to professionally introduce skills, showcase technical abilities, present developed projects, and establish an independent digital identity.",
         "In developing this project, the goal was to go beyond a simple introduction website by combining modern design, custom visual effects, and dynamic interactions to create a unique experience for visitors.",
@@ -528,7 +527,7 @@ export const projects: Project[] = [
         {
           title: "UI Development with Nuxt and Vue.js",
           paragraphs: [
-            "The main structure of the website has been developed with Nuxt 3 and Vue.js. Vue's component-based architecture allows separation of different UI parts and independent management of page components.",
+            "The main structure of the website has been developed with Nuxt 4 and Vue.js. Vue's component-based architecture allows separation of different UI parts and independent management of page components.",
             "In this project, sections such as introduction, skills, portfolio, and footer have been implemented as separate components to keep the code structure organized and simplify development of different parts.",
           ],
         },
@@ -542,7 +541,7 @@ export const projects: Project[] = [
         {
           title: "Design and Styling",
           paragraphs: [
-            "Tailwind CSS and Bootstrap have been used for implementing the user interface.",
+            "Tailwind CSS has been used for implementing the user interface.",
             "Tailwind CSS provides rapid design and precise style control, while CSS is used for implementing some custom effects, animations, and visual details.",
           ],
         },
@@ -579,7 +578,7 @@ export const projects: Project[] = [
         {
           title: "Technologies and Tools Used",
           items: [
-            "Nuxt 3",
+            "Nuxt 4",
             "Vue.js 3",
             "TypeScript",
             "JavaScript",
@@ -597,7 +596,7 @@ export const projects: Project[] = [
       faq: [
         {
           q: "What technologies was this website developed with?",
-          a: "The main project structure was developed with Nuxt 3 and Vue.js, and TypeScript was used for managing data types and code structure. Tailwind CSS and Bootstrap were also used for UI design.",
+          a: "The main project structure was developed with Nuxt 4 and Vue.js, and TypeScript was used for managing data types and code structure. Tailwind CSS was also used for UI design.",
         },
         {
           q: "Why was Nuxt used?",
@@ -630,12 +629,11 @@ export const projects: Project[] = [
       ],
     },
     tags: [
-      "Nuxt 3",
+      "Nuxt 4",
       "Vue.js 3",
       "TypeScript",
       "JavaScript",
       "Tailwind CSS",
-      "Bootstrap",
       "HTML5",
       "CSS3",
       "Canvas API",
@@ -646,13 +644,13 @@ export const projects: Project[] = [
       "Animation",
     ],
     images: [
-      "/images/personal-web/pers1.png",
-      "/images/personal-web/pers2.png",
-      "/images/personal-web/pers3.png",
-      "/images/personal-web/pers4.png",
-      "/images/personal-web/pers5.png",
-      "/images/personal-web/pers6.png",
-      "/images/personal-web/pers7.png",
+      "/images/personal-web/pers1.webp",
+      "/images/personal-web/pers2.webp",
+      "/images/personal-web/pers3.webp",
+      "/images/personal-web/pers4.webp",
+      "/images/personal-web/pers5.webp",
+      "/images/personal-web/pers6.webp",
+      "/images/personal-web/pers7.webp",
     ],
     github: "https://github.com/Ali-Git-1/Personal-website",
     demo: "https://aliarabpour.ir/",
@@ -939,11 +937,11 @@ export const projects: Project[] = [
       "Responsive Design",
     ],
     images: [
-      "/images/article-web/page.png",
-      "/images/article-web/Screenshot 2026-12-09 184258.png",
-      "/images/article-web/Screenshot 2026-12-09 184041.png",
-      "/images/article-web/Screenshot 2026-12-09 184108.png",
-      "/images/article-web/Screenshot 2026-12-09 184200.png",
+      "/images/article-web/page.webp",
+      "/images/article-web/Screenshot 2026-12-09 184258.webp",
+      "/images/article-web/Screenshot 2026-12-09 184041.webp",
+      "/images/article-web/Screenshot 2026-12-09 184108.webp",
+      "/images/article-web/Screenshot 2026-12-09 184200.webp",
     ],
     github: "https://github.com/Ali-Git-1/Article-WebsiteFull",
     demo: "https://ali-git-1.github.io/Article-WebsiteFull/",

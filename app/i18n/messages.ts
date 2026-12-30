@@ -22,6 +22,7 @@ export const messages = {
       demo: "مشاهده آنلاین",
       github: "GitHub",
       details: "جزئیات بیشتر",
+      close: "بستن",
     },
     about: {
       stats: {
@@ -158,6 +159,7 @@ export const messages = {
       demo: "Live Demo",
       github: "GitHub",
       details: "More details",
+      close: "Close",
     },
     about: {
       stats: {
