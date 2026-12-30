@@ -5,7 +5,7 @@
   >
     <canvas
       ref="codeRainCanvas"
-      class="absolute inset-0 w-full h-full opacity-30 opacity-15 pointer-events-none"
+      class="absolute inset-0 h-full w-full opacity-15 pointer-events-none"
       aria-hidden="true"
     ></canvas>
 
@@ -188,7 +188,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
 
-const imageError = ref(false);
 const t = inject("t");
 const lang = inject("lang");
 
@@ -241,6 +240,7 @@ const selectStat = (index) => {
 
 function startCodeRain(canvas) {
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
   const symbols = [
     "{",
     "}",
@@ -289,7 +289,7 @@ function startCodeRain(canvas) {
   let width = 0;
   let height = 0;
   let frameId = 0;
-  let lastTime = 0;
+  let lastTime = performance.now();
 
   const randomSymbol = () =>
     symbols[Math.floor(Math.random() * symbols.length)];
@@ -307,6 +307,8 @@ function startCodeRain(canvas) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const newWidth = canvas.offsetWidth;
     const newHeight = canvas.offsetHeight;
+
+    if (!newWidth || !newHeight) return;
 
     if (
       newWidth === width &&
@@ -382,7 +384,7 @@ function startBubbles(canvas) {
   let width = 0;
   let height = 0;
   let frameId = 0;
-  let lastTime = 0;
+  let lastTime = performance.now();
   let bubbles = [];
 
   const resize = () => {
@@ -390,6 +392,8 @@ function startBubbles(canvas) {
 
     width = canvas.offsetWidth;
     height = canvas.offsetHeight;
+
+    if (!width || !height) return;
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -511,9 +515,6 @@ function startBubbles(canvas) {
   };
 }
 
-const onImageError = () => {
-  imageError.value = true;
-};
 onMounted(() => {
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -541,9 +542,9 @@ onMounted(() => {
     attributeFilter: ["data-theme"],
   });
 
-  const section = document.querySelector(".scroll-reveal");
+  const sections = document.querySelectorAll("#about .scroll-reveal");
 
-  if (section) {
+  if (sections.length) {
     revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -559,7 +560,9 @@ onMounted(() => {
       },
     );
 
-    revealObserver.observe(section);
+    sections.forEach((section) => {
+      revealObserver.observe(section);
+    });
   }
 });
 
